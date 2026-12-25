@@ -1,0 +1,5077 @@
+[
+  {
+    "state": "Andaman and Nicobar Islands",
+    "district": "Nicobar",
+    "latitude": 8.0056,
+    "longitude": 93.333,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Andaman and Nicobar Islands",
+    "district": "North and Middle Andaman",
+    "latitude": 12.66,
+    "longitude": 92.85,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Andaman and Nicobar Islands",
+    "district": "South Andaman",
+    "latitude": 11.6234,
+    "longitude": 92.7265,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Andhra Pradesh",
+    "district": "Anantapur",
+    "latitude": 14.4507,
+    "longitude": 77.6093,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Andhra Pradesh",
+    "district": "Chittoor",
+    "latitude": 13.2983,
+    "longitude": 79.049,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Andhra Pradesh",
+    "district": "East Godavari",
+    "latitude": 17.1579,
+    "longitude": 82.0466,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Andhra Pradesh",
+    "district": "Guntur",
+    "latitude": 16.2791,
+    "longitude": 80.0441,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Andhra Pradesh",
+    "district": "Krishna",
+    "latitude": 16.4235,
+    "longitude": 80.7812,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Andhra Pradesh",
+    "district": "Kurnool",
+    "latitude": 15.526,
+    "longitude": 77.9478,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Andhra Pradesh",
+    "district": "Nellore",
+    "latitude": 14.2386,
+    "longitude": 79.6895,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Andhra Pradesh",
+    "district": "Prakasam",
+    "latitude": 15.627,
+    "longitude": 79.6033,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Andhra Pradesh",
+    "district": "Srikakulam",
+    "latitude": 18.6162,
+    "longitude": 84.0836,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Andhra Pradesh",
+    "district": "Visakhapatnam",
+    "latitude": 17.6801,
+    "longitude": 83.2016,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Andhra Pradesh",
+    "district": "Vizianagaram",
+    "latitude": 18.4868,
+    "longitude": 83.4038,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Andhra Pradesh",
+    "district": "West Godavari",
+    "latitude": 16.9049,
+    "longitude": 81.3565,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Andhra Pradesh",
+    "district": "YSR Kadapa",
+    "latitude": 14.48,
+    "longitude": 78.8235,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "Anjaw",
+    "latitude": 27.8868,
+    "longitude": 96.8017,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "Changlang",
+    "latitude": 27.2881,
+    "longitude": 96.4046,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "Dibang Valley",
+    "latitude": 28.7979,
+    "longitude": 95.9023,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "East Kameng",
+    "latitude": 27.3287,
+    "longitude": 92.9905,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "East Siang",
+    "latitude": 28.1513,
+    "longitude": 95.1563,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "Kra Daadi",
+    "latitude": 31.1302,
+    "longitude": 75.5159,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "Kurung Kumey",
+    "latitude": 27.9815,
+    "longitude": 93.2859,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "Lohit",
+    "latitude": 28.0087,
+    "longitude": 96.5867,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "Longding",
+    "latitude": 26.8841,
+    "longitude": 95.3195,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "Lower Dibang Valley",
+    "latitude": 28.3131,
+    "longitude": 95.8467,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "Lower Siang",
+    "latitude": 27.6606,
+    "longitude": 94.6926,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "Lower Subansiri",
+    "latitude": 27.6793,
+    "longitude": 93.8743,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "Namsai",
+    "latitude": 27.669,
+    "longitude": 95.864,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "Papum Pare",
+    "latitude": 27.2902,
+    "longitude": 93.7109,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "Siang",
+    "latitude": 28.3341,
+    "longitude": 94.9623,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "Tawang",
+    "latitude": 27.5861,
+    "longitude": 91.8594,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "Tirap",
+    "latitude": 26.9633,
+    "longitude": 95.4697,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "Upper Siang",
+    "latitude": 28.7486,
+    "longitude": 94.7908,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "Upper Subansiri",
+    "latitude": 28.2368,
+    "longitude": 93.8883,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "West Kameng",
+    "latitude": 27.4338,
+    "longitude": 92.6237,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "district": "West Siang",
+    "latitude": 28.2824,
+    "longitude": 94.4591,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Assam",
+    "district": "Baksa",
+    "latitude": 26.5792,
+    "longitude": 91.4261,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Barpeta",
+    "latitude": 26.4547,
+    "longitude": 90.9757,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Biswanath",
+    "latitude": 26.7258,
+    "longitude": 93.1466,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Bongaigaon",
+    "latitude": 26.4694,
+    "longitude": 90.6504,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Cachar",
+    "latitude": 24.7609,
+    "longitude": 92.8435,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Assam",
+    "district": "Charaideo",
+    "latitude": 27.0734,
+    "longitude": 95.0275,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Chirang",
+    "latitude": 29.8737,
+    "longitude": 79.8193,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Assam",
+    "district": "Darrang",
+    "latitude": 26.5672,
+    "longitude": 92.0438,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Dhemaji",
+    "latitude": 27.5839,
+    "longitude": 94.8653,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Dhubri",
+    "latitude": 26.0186,
+    "longitude": 89.9856,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Dibrugarh",
+    "latitude": 27.4057,
+    "longitude": 95.0302,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Dima Hasao",
+    "latitude": 25.1648,
+    "longitude": 93.0174,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Assam",
+    "district": "Goalpara",
+    "latitude": 26.0562,
+    "longitude": 90.6079,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Golaghat",
+    "latitude": 26.3736,
+    "longitude": 93.7333,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Hailakandi",
+    "latitude": 24.5075,
+    "longitude": 92.5996,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Assam",
+    "district": "Hojai",
+    "latitude": 26.0028,
+    "longitude": 92.856,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Jorhat",
+    "latitude": 26.7695,
+    "longitude": 94.2816,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Kamrup",
+    "latitude": 26.2605,
+    "longitude": 91.557,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Kamrup Metropolitan",
+    "latitude": 26.1844,
+    "longitude": 91.7458,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Karbi Anglong",
+    "latitude": 26.0735,
+    "longitude": 93.0233,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Assam",
+    "district": "Karimganj",
+    "latitude": 24.5847,
+    "longitude": 92.4009,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Kokrajhar",
+    "latitude": 26.5994,
+    "longitude": 90.1885,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Lakhimpur",
+    "latitude": 27.1749,
+    "longitude": 94.1482,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Majuli",
+    "latitude": 26.9489,
+    "longitude": 94.172,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Morigaon",
+    "latitude": 26.2491,
+    "longitude": 92.3476,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Nagaon",
+    "latitude": 26.2086,
+    "longitude": 92.8624,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Nalbari",
+    "latitude": 26.4863,
+    "longitude": 91.4609,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Sivasagar",
+    "latitude": 26.9988,
+    "longitude": 94.8871,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Sonitpur",
+    "latitude": 26.7679,
+    "longitude": 93.0556,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "South Salmara-Mankachar",
+    "latitude": 25.7099,
+    "longitude": 89.9008,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Tinsukia",
+    "latitude": 27.6034,
+    "longitude": 95.6208,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "Udalguri",
+    "latitude": 26.7537,
+    "longitude": 92.1021,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Assam",
+    "district": "West Karbi Anglong",
+    "latitude": 25.9335,
+    "longitude": 92.6166,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Bihar",
+    "district": "Araria",
+    "latitude": 26.2647,
+    "longitude": 87.3612,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Arwal",
+    "latitude": 25.2428,
+    "longitude": 84.6657,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Aurangabad",
+    "latitude": 24.8055,
+    "longitude": 84.3695,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Banka",
+    "latitude": 24.8303,
+    "longitude": 86.8274,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Begusarai",
+    "latitude": 25.5133,
+    "longitude": 86.1186,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Bhagalpur",
+    "latitude": 25.2862,
+    "longitude": 87.09,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Bhojpur",
+    "latitude": 25.4508,
+    "longitude": 84.5565,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Buxar",
+    "latitude": 25.5061,
+    "longitude": 84.0752,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Darbhanga",
+    "latitude": 26.1583,
+    "longitude": 86.0322,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "East Champaran (Motihari)",
+    "latitude": 27.0983,
+    "longitude": 84.5492,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Gaya",
+    "latitude": 24.6805,
+    "longitude": 84.8379,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Gopalganj",
+    "latitude": 26.4248,
+    "longitude": 84.4014,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Jamui",
+    "latitude": 24.7563,
+    "longitude": 86.2159,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Jehanabad",
+    "latitude": 25.1514,
+    "longitude": 84.8261,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Kaimur (Bhabua)",
+    "latitude": 24.9762,
+    "longitude": 83.6041,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Katihar",
+    "latitude": 25.5404,
+    "longitude": 87.6358,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Khagaria",
+    "latitude": 25.4915,
+    "longitude": 86.5636,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Kishanganj",
+    "latitude": 26.2443,
+    "longitude": 87.9453,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Lakhisarai",
+    "latitude": 25.1582,
+    "longitude": 86.1529,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Madhepura",
+    "latitude": 25.7821,
+    "longitude": 86.8554,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Madhubani",
+    "latitude": 26.3556,
+    "longitude": 86.2308,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Munger (Monghyr)",
+    "latitude": 25.2225,
+    "longitude": 86.514,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Muzaffarpur",
+    "latitude": 26.1486,
+    "longitude": 85.3072,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Nalanda",
+    "latitude": 25.214,
+    "longitude": 85.538,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Nawada",
+    "latitude": 24.8189,
+    "longitude": 85.6568,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Patna",
+    "latitude": 25.4676,
+    "longitude": 85.3693,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Purnia (Purnea)",
+    "latitude": 25.7794,
+    "longitude": 87.4221,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Rohtas",
+    "latitude": 24.9403,
+    "longitude": 83.9755,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Saharsa",
+    "latitude": 25.8375,
+    "longitude": 86.5868,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Samastipur",
+    "latitude": 25.7777,
+    "longitude": 85.9676,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Saran",
+    "latitude": 25.9239,
+    "longitude": 84.7984,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Sheikhpura",
+    "latitude": 25.1255,
+    "longitude": 85.7777,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Sheohar",
+    "latitude": 26.4868,
+    "longitude": 85.3206,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Sitamarhi",
+    "latitude": 27.0613,
+    "longitude": 86.2687,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Siwan",
+    "latitude": 26.133,
+    "longitude": 84.3881,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Supaul",
+    "latitude": 26.2777,
+    "longitude": 86.7472,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "Vaishali",
+    "latitude": 25.7509,
+    "longitude": 85.3459,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Bihar",
+    "district": "West Champaran",
+    "latitude": 26.8023,
+    "longitude": 84.5031,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Chandigarh",
+    "district": "Chandigarh",
+    "latitude": 30.7342,
+    "longitude": 76.7635,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Balod",
+    "latitude": 20.7308,
+    "longitude": 81.2058,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Baloda Bazar",
+    "latitude": 21.6568,
+    "longitude": 82.1606,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Balrampur",
+    "latitude": 27.449,
+    "longitude": 82.3859,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Bastar",
+    "latitude": 19.3931,
+    "longitude": 81.4477,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Bemetara",
+    "latitude": 21.7156,
+    "longitude": 81.5342,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Bijapur",
+    "latitude": 16.8121,
+    "longitude": 75.9026,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Bilaspur",
+    "latitude": 22.413,
+    "longitude": 82.2458,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Dantewada (South Bastar)",
+    "latitude": 18.5919,
+    "longitude": 81.097,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Dhamtari",
+    "latitude": 20.5327,
+    "longitude": 81.7859,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Durg",
+    "latitude": 21.1995,
+    "longitude": 81.3669,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Gariyaband",
+    "latitude": 20.6332,
+    "longitude": 82.0622,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Janjgir-Champa",
+    "latitude": 21.9667,
+    "longitude": 82.8076,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Jashpur",
+    "latitude": 22.767,
+    "longitude": 83.8883,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Kabirdham (Kawardha)",
+    "latitude": 22.1129,
+    "longitude": 81.1875,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Kanker (North Bastar)",
+    "latitude": 20.1219,
+    "longitude": 81.102,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Kondagaon",
+    "latitude": 19.5908,
+    "longitude": 81.664,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Korba",
+    "latitude": 22.5166,
+    "longitude": 82.624,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Korea (Koriya)",
+    "latitude": 24.9659,
+    "longitude": 78.7552,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Mahasamund",
+    "latitude": 21.1846,
+    "longitude": 82.6294,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Mungeli",
+    "latitude": 22.0657,
+    "longitude": 81.6854,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Narayanpur",
+    "latitude": 19.7179,
+    "longitude": 81.2444,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Raigarh",
+    "latitude": 22.0644,
+    "longitude": 83.3587,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Raipur",
+    "latitude": 20.8268,
+    "longitude": 82.2524,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Rajnandgaon",
+    "latitude": 20.9712,
+    "longitude": 80.7966,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Sukma",
+    "latitude": 18.3901,
+    "longitude": 81.6594,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Surajpur",
+    "latitude": 23.2135,
+    "longitude": 82.8684,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Chhattisgarh",
+    "district": "Surguja",
+    "latitude": 23.3658,
+    "longitude": 83.2808,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "district": "Dadra & Nagar Haveli",
+    "latitude": 20.2739,
+    "longitude": 72.9967,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "district": "Daman",
+    "latitude": 20.4198,
+    "longitude": 72.8484,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "district": "Diu",
+    "latitude": 20.7141,
+    "longitude": 70.9822,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Delhi",
+    "district": "Central Delhi",
+    "latitude": 26.513,
+    "longitude": 81.2977,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Delhi",
+    "district": "East Delhi",
+    "latitude": 28.6412,
+    "longitude": 77.2923,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Delhi",
+    "district": "New Delhi",
+    "latitude": 28.6214,
+    "longitude": 77.2148,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Delhi",
+    "district": "North Delhi",
+    "latitude": 28.7986,
+    "longitude": 77.1331,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Delhi",
+    "district": "North East Delhi",
+    "latitude": 28.6031,
+    "longitude": 77.1399,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Delhi",
+    "district": "North West Delhi",
+    "latitude": 28.7368,
+    "longitude": 77.0052,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Delhi",
+    "district": "Shahdara",
+    "latitude": 28.6031,
+    "longitude": 77.1399,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Delhi",
+    "district": "South Delhi",
+    "latitude": 28.5189,
+    "longitude": 77.2131,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Delhi",
+    "district": "South East Delhi",
+    "latitude": 28.5714,
+    "longitude": 77.2327,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Delhi",
+    "district": "South West Delhi",
+    "latitude": 28.5915,
+    "longitude": 77.0531,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Delhi",
+    "district": "West Delhi",
+    "latitude": 28.6518,
+    "longitude": 77.1025,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Goa",
+    "district": "North Goa",
+    "latitude": 15.5327,
+    "longitude": 73.9833,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Goa",
+    "district": "South Goa",
+    "latitude": 15.1926,
+    "longitude": 74.0512,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Ahmedabad",
+    "latitude": 23.0258,
+    "longitude": 72.5873,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Amreli",
+    "latitude": 21.4262,
+    "longitude": 71.2486,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Anand",
+    "latitude": 22.4669,
+    "longitude": 72.7942,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Aravalli",
+    "latitude": 23.4625,
+    "longitude": 73.2986,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Banaskantha (Palanpur)",
+    "latitude": 24.1713,
+    "longitude": 72.4383,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Bharuch",
+    "latitude": 21.8336,
+    "longitude": 73.0067,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Bhavnagar",
+    "latitude": 21.6721,
+    "longitude": 71.8985,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Botad",
+    "latitude": 22.1692,
+    "longitude": 71.6667,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Chhota Udepur",
+    "latitude": 22.304,
+    "longitude": 74.0158,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Dahod",
+    "latitude": 22.9561,
+    "longitude": 74.0279,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Dangs (Ahwa)",
+    "latitude": 20.7572,
+    "longitude": 73.6863,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Devbhoomi Dwarka",
+    "latitude": 22.2068,
+    "longitude": 69.6503,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Gandhinagar",
+    "latitude": 23.2113,
+    "longitude": 72.6909,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Gir Somnath",
+    "latitude": 20.9077,
+    "longitude": 70.3679,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Jamnagar",
+    "latitude": 22.3273,
+    "longitude": 69.8069,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Junagadh",
+    "latitude": 21.1896,
+    "longitude": 70.6108,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Kachchh",
+    "latitude": 23.7043,
+    "longitude": 69.9568,
+    "terrain_type": "desert"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Kheda (Nadiad)",
+    "latitude": 22.8939,
+    "longitude": 73.0486,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Mahisagar",
+    "latitude": 23.2464,
+    "longitude": 74.4059,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Mehsana",
+    "latitude": 23.5986,
+    "longitude": 72.3847,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Morbi",
+    "latitude": 32.336,
+    "longitude": 76.0601,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Narmada (Rajpipla)",
+    "latitude": 21.6884,
+    "longitude": 73.6494,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Navsari",
+    "latitude": 20.8255,
+    "longitude": 73.1151,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Panchmahal (Godhra)",
+    "latitude": 22.7755,
+    "longitude": 73.6149,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Patan",
+    "latitude": 23.7683,
+    "longitude": 71.7903,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Porbandar",
+    "latitude": 21.5874,
+    "longitude": 69.7827,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Rajkot",
+    "latitude": 22.3442,
+    "longitude": 70.7857,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Sabarkantha (Himmatnagar)",
+    "latitude": 28.68,
+    "longitude": 77.6869,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Surat",
+    "latitude": 21.1903,
+    "longitude": 73.4571,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Surendranagar",
+    "latitude": 22.8235,
+    "longitude": 71.5789,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Tapi (Vyara)",
+    "latitude": 21.1108,
+    "longitude": 73.3936,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Vadodara",
+    "latitude": 22.315,
+    "longitude": 73.584,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Gujarat",
+    "district": "Valsad",
+    "latitude": 20.4328,
+    "longitude": 73.1192,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Haryana",
+    "district": "Ambala",
+    "latitude": 30.3818,
+    "longitude": 76.9216,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Bhiwani",
+    "latitude": 28.7362,
+    "longitude": 75.9613,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Charkhi Dadri",
+    "latitude": 28.5917,
+    "longitude": 76.2716,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Faridabad",
+    "latitude": 28.1815,
+    "longitude": 77.304,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Fatehabad",
+    "latitude": 29.5387,
+    "longitude": 75.5817,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Gurgaon",
+    "latitude": 28.0994,
+    "longitude": 76.9829,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Hisar",
+    "latitude": 29.2432,
+    "longitude": 75.7812,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Jhajjar",
+    "latitude": 28.5985,
+    "longitude": 76.6151,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Jind",
+    "latitude": 29.4548,
+    "longitude": 76.3352,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Kaithal",
+    "latitude": 29.8606,
+    "longitude": 76.4551,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Karnal",
+    "latitude": 29.7206,
+    "longitude": 76.8465,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Kurukshetra",
+    "latitude": 30.0574,
+    "longitude": 76.8428,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Mahendragarh",
+    "latitude": 28.1397,
+    "longitude": 76.1387,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Mewat",
+    "latitude": 28.1119,
+    "longitude": 79.5817,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Palwal",
+    "latitude": 28.1447,
+    "longitude": 77.3255,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Panchkula",
+    "latitude": 30.7275,
+    "longitude": 76.9625,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Panipat",
+    "latitude": 29.3318,
+    "longitude": 76.8894,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Rewari",
+    "latitude": 28.2022,
+    "longitude": 76.5769,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Rohtak",
+    "latitude": 28.8973,
+    "longitude": 76.551,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Sirsa",
+    "latitude": 29.6097,
+    "longitude": 74.8788,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Sonipat",
+    "latitude": 28.9948,
+    "longitude": 77.0194,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Haryana",
+    "district": "Yamunanagar",
+    "latitude": 30.128,
+    "longitude": 77.2837,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Himachal Pradesh",
+    "district": "Bilaspur",
+    "latitude": 31.4074,
+    "longitude": 76.6465,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Himachal Pradesh",
+    "district": "Chamba",
+    "latitude": 32.6953,
+    "longitude": 76.327,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Himachal Pradesh",
+    "district": "Hamirpur",
+    "latitude": 31.6601,
+    "longitude": 76.5007,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Himachal Pradesh",
+    "district": "Kangra",
+    "latitude": 32.0805,
+    "longitude": 76.3215,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Himachal Pradesh",
+    "district": "Kinnaur",
+    "latitude": 31.5987,
+    "longitude": 78.3659,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Himachal Pradesh",
+    "district": "Kullu",
+    "latitude": 32.2432,
+    "longitude": 77.1892,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Himachal Pradesh",
+    "district": "Lahaul & Spiti",
+    "latitude": 32.2461,
+    "longitude": 78.0349,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Himachal Pradesh",
+    "district": "Mandi",
+    "latitude": 31.6546,
+    "longitude": 76.9911,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Himachal Pradesh",
+    "district": "Shimla",
+    "latitude": 31.2438,
+    "longitude": 77.6384,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Himachal Pradesh",
+    "district": "Sirmaur (Sirmour)",
+    "latitude": 30.7055,
+    "longitude": 77.4085,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Himachal Pradesh",
+    "district": "Solan",
+    "latitude": 31.061,
+    "longitude": 76.9137,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Himachal Pradesh",
+    "district": "Una",
+    "latitude": 31.585,
+    "longitude": 76.1934,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "district": "Anantnag",
+    "latitude": 33.8715,
+    "longitude": 75.2184,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "district": "Bandipore",
+    "latitude": 34.4167,
+    "longitude": 74.6431,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "district": "Baramulla",
+    "latitude": 34.3617,
+    "longitude": 74.6834,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "district": "Budgam",
+    "latitude": 34.0152,
+    "longitude": 74.7207,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "district": "Doda",
+    "latitude": 33.5379,
+    "longitude": 75.9895,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "district": "Ganderbal",
+    "latitude": 34.2262,
+    "longitude": 74.7748,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "district": "Jammu",
+    "latitude": 32.7287,
+    "longitude": 74.8736,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "district": "Kathua",
+    "latitude": 32.5723,
+    "longitude": 75.5614,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "district": "Kishtwar",
+    "latitude": 33.3135,
+    "longitude": 75.7673,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "district": "Kulgam",
+    "latitude": 33.6446,
+    "longitude": 75.0192,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "district": "Kupwara",
+    "latitude": 34.5525,
+    "longitude": 74.2056,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "district": "Poonch",
+    "latitude": 33.7703,
+    "longitude": 74.0925,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "district": "Pulwama",
+    "latitude": 33.8471,
+    "longitude": 74.9831,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "district": "Rajouri",
+    "latitude": 33.3779,
+    "longitude": 74.3152,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "district": "Ramban",
+    "latitude": 33.2428,
+    "longitude": 75.2351,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "district": "Reasi",
+    "latitude": 33.0812,
+    "longitude": 74.8324,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "district": "Samba",
+    "latitude": 32.5624,
+    "longitude": 75.1199,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "district": "Shopian",
+    "latitude": 33.7232,
+    "longitude": 74.8261,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "district": "Srinagar",
+    "latitude": 34.2516,
+    "longitude": 75.1323,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "district": "Udhampur",
+    "latitude": 33.067,
+    "longitude": 75.237,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Bokaro",
+    "latitude": 23.6933,
+    "longitude": 86.0216,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Chatra",
+    "latitude": 24.1034,
+    "longitude": 84.8913,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Deoghar",
+    "latitude": 24.3314,
+    "longitude": 86.7589,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Dhanbad",
+    "latitude": 23.8433,
+    "longitude": 86.4641,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Dumka",
+    "latitude": 24.3106,
+    "longitude": 87.288,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "East Singhbhum",
+    "latitude": 22.8028,
+    "longitude": 86.1855,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Garhwa",
+    "latitude": 24.0503,
+    "longitude": 83.6929,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Giridih",
+    "latitude": 24.3328,
+    "longitude": 86.1165,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Godda",
+    "latitude": 24.8639,
+    "longitude": 87.2808,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Gumla",
+    "latitude": 23.1572,
+    "longitude": 84.5194,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Hazaribag",
+    "latitude": 23.9822,
+    "longitude": 85.4696,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Jamtara",
+    "latitude": 23.981,
+    "longitude": 86.8797,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Khunti",
+    "latitude": 23.076,
+    "longitude": 85.2782,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Koderma",
+    "latitude": 24.5542,
+    "longitude": 85.6734,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Latehar",
+    "latitude": 23.6856,
+    "longitude": 84.4623,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Lohardaga",
+    "latitude": 23.4769,
+    "longitude": 84.6635,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Pakur",
+    "latitude": 24.5312,
+    "longitude": 87.6489,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Palamu",
+    "latitude": 24.1898,
+    "longitude": 84.1933,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Ramgarh",
+    "latitude": 23.6303,
+    "longitude": 85.5216,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Ranchi",
+    "latitude": 23.141,
+    "longitude": 85.3792,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Sahibganj",
+    "latitude": 25.031,
+    "longitude": 87.7113,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Seraikela-Kharsawan",
+    "latitude": 22.6992,
+    "longitude": 85.9317,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "Simdega",
+    "latitude": 22.5854,
+    "longitude": 84.5371,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Jharkhand",
+    "district": "West Singhbhum",
+    "latitude": 22.5504,
+    "longitude": 85.8025,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Bagalkot",
+    "latitude": 16.288,
+    "longitude": 75.6649,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Ballari (Bellary)",
+    "latitude": 13.0469,
+    "longitude": 77.5915,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Belagavi (Belgaum)",
+    "latitude": 15.8593,
+    "longitude": 74.6183,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Bengaluru (Bangalore) Rural",
+    "latitude": 13.2465,
+    "longitude": 77.7118,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Bengaluru (Bangalore) Urban",
+    "latitude": 12.9719,
+    "longitude": 77.5937,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Bidar",
+    "latitude": 18.018,
+    "longitude": 77.172,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Chamarajanagar",
+    "latitude": 11.9231,
+    "longitude": 76.9395,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Chikballapur",
+    "latitude": 13.4355,
+    "longitude": 77.7279,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Chikkamagaluru (Chikmagalur)",
+    "latitude": 13.3223,
+    "longitude": 75.774,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Chitradurga",
+    "latitude": 14.2996,
+    "longitude": 76.5214,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Dakshina Kannada",
+    "latitude": 12.9172,
+    "longitude": 74.856,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Davangere",
+    "latitude": 14.4669,
+    "longitude": 75.9269,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Dharwad",
+    "latitude": 15.367,
+    "longitude": 75.1444,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Gadag",
+    "latitude": 15.4119,
+    "longitude": 75.6608,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Hassan",
+    "latitude": 13.0239,
+    "longitude": 76.0914,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Haveri",
+    "latitude": 14.7137,
+    "longitude": 75.4197,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Kalaburagi (Gulbarga)",
+    "latitude": 17.3358,
+    "longitude": 76.8376,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Kodagu",
+    "latitude": 12.3754,
+    "longitude": 75.7743,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Kolar",
+    "latitude": 13.3516,
+    "longitude": 77.9664,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Koppal",
+    "latitude": 15.5701,
+    "longitude": 76.2915,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Mandya",
+    "latitude": 12.6289,
+    "longitude": 76.8252,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Mysuru (Mysore)",
+    "latitude": 12.3072,
+    "longitude": 76.6497,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Raichur",
+    "latitude": 16.0498,
+    "longitude": 76.9133,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Ramanagara",
+    "latitude": 17.0047,
+    "longitude": 80.7108,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Shivamogga (Shimoga)",
+    "latitude": 13.9316,
+    "longitude": 75.5679,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Tumakuru (Tumkur)",
+    "latitude": 13.3414,
+    "longitude": 77.1022,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Udupi",
+    "latitude": 13.4805,
+    "longitude": 74.892,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Uttara Kannada (Karwar)",
+    "latitude": 14.8136,
+    "longitude": 74.1297,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Vijayapura (Bijapur)",
+    "latitude": 16.8244,
+    "longitude": 75.7154,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Karnataka",
+    "district": "Yadgir",
+    "latitude": 16.7701,
+    "longitude": 77.1376,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Kerala",
+    "district": "Alappuzha",
+    "latitude": 9.4949,
+    "longitude": 76.4751,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Kerala",
+    "district": "Ernakulam",
+    "latitude": 10.0434,
+    "longitude": 76.4966,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Kerala",
+    "district": "Idukki",
+    "latitude": 9.8043,
+    "longitude": 77.0071,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Kerala",
+    "district": "Kannur",
+    "latitude": 11.982,
+    "longitude": 75.5519,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Kerala",
+    "district": "Kasaragod",
+    "latitude": 12.4203,
+    "longitude": 75.1485,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Kerala",
+    "district": "Kollam",
+    "latitude": 8.9583,
+    "longitude": 76.8597,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Kerala",
+    "district": "Kottayam",
+    "latitude": 9.6217,
+    "longitude": 76.6698,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Kerala",
+    "district": "Kozhikode",
+    "latitude": 11.4615,
+    "longitude": 75.8336,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Kerala",
+    "district": "Malappuram",
+    "latitude": 11.0992,
+    "longitude": 76.1829,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Kerala",
+    "district": "Palakkad",
+    "latitude": 10.7791,
+    "longitude": 76.4582,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Kerala",
+    "district": "Pathanamthitta",
+    "latitude": 9.2667,
+    "longitude": 76.7833,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Kerala",
+    "district": "Thiruvananthapuram",
+    "latitude": 8.5749,
+    "longitude": 76.9709,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Kerala",
+    "district": "Thrissur",
+    "latitude": 10.472,
+    "longitude": 76.4244,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Kerala",
+    "district": "Wayanad",
+    "latitude": 11.7067,
+    "longitude": 76.1039,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Ladakh",
+    "district": "Kargil",
+    "latitude": 34.5539,
+    "longitude": 76.1349,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Ladakh",
+    "district": "Leh",
+    "latitude": 34.165,
+    "longitude": 77.584,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Lakshadweep",
+    "district": "Agatti",
+    "latitude": 10.8352,
+    "longitude": 72.1822,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Lakshadweep",
+    "district": "Amini",
+    "latitude": 11.1141,
+    "longitude": 72.7191,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Lakshadweep",
+    "district": "Androth",
+    "latitude": 10.8117,
+    "longitude": 73.6757,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Lakshadweep",
+    "district": "Bithra",
+    "latitude": 27.4324,
+    "longitude": 79.2169,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Lakshadweep",
+    "district": "Chethlath",
+    "latitude": 9.9861,
+    "longitude": 72.9014,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Lakshadweep",
+    "district": "Kadmath",
+    "latitude": 9.9861,
+    "longitude": 72.9014,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Lakshadweep",
+    "district": "Kalpeni",
+    "latitude": 10.0826,
+    "longitude": 73.6432,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Lakshadweep",
+    "district": "Kavaratti",
+    "latitude": 9.9861,
+    "longitude": 72.9014,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Lakshadweep",
+    "district": "Kilthan",
+    "latitude": 9.9861,
+    "longitude": 72.9014,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Lakshadweep",
+    "district": "Minicoy",
+    "latitude": 8.289,
+    "longitude": 73.0617,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Agar Malwa",
+    "latitude": 23.7118,
+    "longitude": 76.0157,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Alirajpur",
+    "latitude": 22.3039,
+    "longitude": 74.3557,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Anuppur",
+    "latitude": 23.1503,
+    "longitude": 81.8605,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Ashoknagar",
+    "latitude": 24.6234,
+    "longitude": 77.87,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Balaghat",
+    "latitude": 21.8589,
+    "longitude": 80.2731,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Barwani",
+    "latitude": 21.7544,
+    "longitude": 75.0331,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Betul",
+    "latitude": 21.8819,
+    "longitude": 77.7989,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Bhind",
+    "latitude": 26.3552,
+    "longitude": 78.6689,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Bhopal",
+    "latitude": 23.4966,
+    "longitude": 77.4057,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Burhanpur",
+    "latitude": 21.3377,
+    "longitude": 76.3701,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Chhatarpur",
+    "latitude": 24.7657,
+    "longitude": 79.7028,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Chhindwara",
+    "latitude": 22.141,
+    "longitude": 78.8234,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Damoh",
+    "latitude": 23.8,
+    "longitude": 79.4999,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Datia",
+    "latitude": 25.9235,
+    "longitude": 78.5479,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Dewas",
+    "latitude": 22.8102,
+    "longitude": 76.5115,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Dhar",
+    "latitude": 22.5808,
+    "longitude": 75.0943,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Dindori",
+    "latitude": 22.8068,
+    "longitude": 81.1024,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Guna",
+    "latitude": 24.5045,
+    "longitude": 77.2655,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Gwalior",
+    "latitude": 26.0344,
+    "longitude": 78.1527,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Harda",
+    "latitude": 22.2479,
+    "longitude": 77.1394,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Hoshangabad",
+    "latitude": 22.6043,
+    "longitude": 77.9475,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Indore",
+    "latitude": 22.7145,
+    "longitude": 75.8336,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Jabalpur",
+    "latitude": 23.151,
+    "longitude": 79.9611,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Jhabua",
+    "latitude": 22.5833,
+    "longitude": 74.5245,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Katni",
+    "latitude": 23.7205,
+    "longitude": 80.372,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Khandwa",
+    "latitude": 21.8243,
+    "longitude": 76.3509,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Khargone",
+    "latitude": 21.8229,
+    "longitude": 75.6139,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Mandla",
+    "latitude": 22.6896,
+    "longitude": 80.4727,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Mandsaur",
+    "latitude": 24.2647,
+    "longitude": 75.4026,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Morena",
+    "latitude": 26.3908,
+    "longitude": 77.8222,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Narsinghpur",
+    "latitude": 22.9367,
+    "longitude": 79.0353,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Neemuch",
+    "latitude": 24.6498,
+    "longitude": 75.1607,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Panna",
+    "latitude": 24.4523,
+    "longitude": 80.2002,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Raisen",
+    "latitude": 23.2711,
+    "longitude": 78.0833,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Rajgarh",
+    "latitude": 23.8724,
+    "longitude": 76.7122,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Ratlam",
+    "latitude": 23.5056,
+    "longitude": 75.1039,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Rewa",
+    "latitude": 24.7598,
+    "longitude": 81.6688,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Sagar",
+    "latitude": 23.8132,
+    "longitude": 78.6994,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Satna",
+    "latitude": 24.5818,
+    "longitude": 80.8653,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Sehore",
+    "latitude": 23.1264,
+    "longitude": 77.2365,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Seoni",
+    "latitude": 22.2738,
+    "longitude": 79.7389,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Shahdol",
+    "latitude": 23.4655,
+    "longitude": 81.4843,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Shajapur",
+    "latitude": 23.7203,
+    "longitude": 76.3663,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Sheopur",
+    "latitude": 25.7502,
+    "longitude": 77.0695,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Shivpuri",
+    "latitude": 25.3808,
+    "longitude": 77.7338,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Sidhi",
+    "latitude": 24.2453,
+    "longitude": 82.0531,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Singrauli",
+    "latitude": 24.0661,
+    "longitude": 82.6267,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Tikamgarh",
+    "latitude": 25.002,
+    "longitude": 78.8847,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Ujjain",
+    "latitude": 23.2981,
+    "longitude": 75.6918,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Umaria",
+    "latitude": 23.6461,
+    "longitude": 80.892,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "district": "Vidisha",
+    "latitude": 23.851,
+    "longitude": 77.7742,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Ahmednagar",
+    "latitude": 19.1595,
+    "longitude": 74.5874,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Akola",
+    "latitude": 20.7636,
+    "longitude": 77.1399,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Amravati",
+    "latitude": 21.1561,
+    "longitude": 77.5356,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Aurangabad",
+    "latitude": 20.0256,
+    "longitude": 75.2456,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Beed",
+    "latitude": 18.9892,
+    "longitude": 75.7563,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Bhandara",
+    "latitude": 21.1211,
+    "longitude": 80.0585,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Buldhana",
+    "latitude": 20.565,
+    "longitude": 76.3743,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Chandrapur",
+    "latitude": 20.0946,
+    "longitude": 79.3926,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Dhule",
+    "latitude": 21.1337,
+    "longitude": 74.5323,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Gadchiroli",
+    "latitude": 20.1806,
+    "longitude": 80.0052,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Gondia",
+    "latitude": 21.4603,
+    "longitude": 80.192,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Hingoli",
+    "latitude": 19.5422,
+    "longitude": 77.0829,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Jalgaon",
+    "latitude": 20.844,
+    "longitude": 75.5814,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Jalna",
+    "latitude": 19.9626,
+    "longitude": 76.0616,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Kolhapur",
+    "latitude": 16.4591,
+    "longitude": 74.2025,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Latur",
+    "latitude": 18.3518,
+    "longitude": 76.7491,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Mumbai City",
+    "latitude": 19.0728,
+    "longitude": 72.8826,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Mumbai Suburban",
+    "latitude": 19.0771,
+    "longitude": 72.8604,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Nagpur",
+    "latitude": 21.1521,
+    "longitude": 78.9507,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Nanded",
+    "latitude": 19.0955,
+    "longitude": 77.6499,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Nandurbar",
+    "latitude": 21.5121,
+    "longitude": 74.1818,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Nashik",
+    "latitude": 20.2263,
+    "longitude": 74.1003,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Osmanabad",
+    "latitude": 18.1694,
+    "longitude": 76.0381,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Palghar",
+    "latitude": 19.6969,
+    "longitude": 72.7654,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Parbhani",
+    "latitude": 19.3081,
+    "longitude": 76.6637,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Pune",
+    "latitude": 18.6432,
+    "longitude": 74.25,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Raigad",
+    "latitude": 18.6481,
+    "longitude": 72.8758,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Ratnagiri",
+    "latitude": 17.2803,
+    "longitude": 73.4516,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Sangli",
+    "latitude": 17.1705,
+    "longitude": 74.6919,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Satara",
+    "latitude": 17.6363,
+    "longitude": 74.2273,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Sindhudurg",
+    "latitude": 16.1329,
+    "longitude": 73.7638,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Solapur",
+    "latitude": 17.8335,
+    "longitude": 75.5214,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Thane",
+    "latitude": 19.6449,
+    "longitude": 73.2284,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Wardha",
+    "latitude": 20.8254,
+    "longitude": 78.6351,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Washim",
+    "latitude": 20.304,
+    "longitude": 77.1465,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Maharashtra",
+    "district": "Yavatmal",
+    "latitude": 20.064,
+    "longitude": 78.2142,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Manipur",
+    "district": "Bishnupur",
+    "latitude": 24.5163,
+    "longitude": 93.8019,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Manipur",
+    "district": "Chandel",
+    "latitude": 24.2418,
+    "longitude": 94.0759,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Manipur",
+    "district": "Churachandpur",
+    "latitude": 24.3297,
+    "longitude": 93.428,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Manipur",
+    "district": "Imphal East",
+    "latitude": 24.8256,
+    "longitude": 93.9626,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Manipur",
+    "district": "Imphal West",
+    "latitude": 24.8081,
+    "longitude": 93.9442,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Manipur",
+    "district": "Jiribam",
+    "latitude": 24.8043,
+    "longitude": 93.1215,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Manipur",
+    "district": "Kakching",
+    "latitude": 24.4982,
+    "longitude": 93.9813,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Manipur",
+    "district": "Kamjong",
+    "latitude": 24.8585,
+    "longitude": 94.5155,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Manipur",
+    "district": "Kangpokpi",
+    "latitude": 25.1527,
+    "longitude": 93.9717,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Manipur",
+    "district": "Noney",
+    "latitude": 24.8617,
+    "longitude": 93.6214,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Manipur",
+    "district": "Pherzawl",
+    "latitude": 24.2623,
+    "longitude": 93.1887,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Manipur",
+    "district": "Senapati",
+    "latitude": 25.1089,
+    "longitude": 94.0802,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Manipur",
+    "district": "Tamenglong",
+    "latitude": 24.9816,
+    "longitude": 93.5526,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Manipur",
+    "district": "Tengnoupal",
+    "latitude": 24.3855,
+    "longitude": 94.1472,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Manipur",
+    "district": "Thoubal",
+    "latitude": 24.4869,
+    "longitude": 93.9982,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Manipur",
+    "district": "Ukhrul",
+    "latitude": 25.0936,
+    "longitude": 94.4366,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Meghalaya",
+    "district": "East Garo Hills",
+    "latitude": 25.7152,
+    "longitude": 90.5701,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Meghalaya",
+    "district": "East Jaintia Hills",
+    "latitude": 25.3578,
+    "longitude": 92.3664,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Meghalaya",
+    "district": "East Khasi Hills",
+    "latitude": 25.4045,
+    "longitude": 91.7559,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Meghalaya",
+    "district": "North Garo Hills",
+    "latitude": 25.904,
+    "longitude": 90.6075,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Meghalaya",
+    "district": "Ri Bhoi",
+    "latitude": 25.88,
+    "longitude": 91.8218,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Meghalaya",
+    "district": "South Garo Hills",
+    "latitude": 25.3493,
+    "longitude": 90.6186,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Meghalaya",
+    "district": "South West Garo Hills",
+    "latitude": 25.4623,
+    "longitude": 89.9333,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Meghalaya",
+    "district": "South West Khasi Hills",
+    "latitude": 25.3623,
+    "longitude": 91.4584,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Meghalaya",
+    "district": "West Garo Hills",
+    "latitude": 25.577,
+    "longitude": 90.1314,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Meghalaya",
+    "district": "West Jaintia Hills",
+    "latitude": 25.436,
+    "longitude": 92.1913,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Meghalaya",
+    "district": "West Khasi Hills",
+    "latitude": 25.5125,
+    "longitude": 91.2894,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Mizoram",
+    "district": "Aizawl",
+    "latitude": 23.8623,
+    "longitude": 92.9175,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Mizoram",
+    "district": "Champhai",
+    "latitude": 23.5456,
+    "longitude": 93.2257,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Mizoram",
+    "district": "Kolasib",
+    "latitude": 24.2385,
+    "longitude": 92.7166,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Mizoram",
+    "district": "Lawngtlai",
+    "latitude": 22.3695,
+    "longitude": 92.7368,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Mizoram",
+    "district": "Lunglei",
+    "latitude": 22.9531,
+    "longitude": 92.7647,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Mizoram",
+    "district": "Mamit",
+    "latitude": 23.7559,
+    "longitude": 92.468,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Mizoram",
+    "district": "Saiha",
+    "latitude": 22.3784,
+    "longitude": 93.0181,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Mizoram",
+    "district": "Serchhip",
+    "latitude": 23.3123,
+    "longitude": 92.9375,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Nagaland",
+    "district": "Dimapur",
+    "latitude": 25.8051,
+    "longitude": 93.7721,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Nagaland",
+    "district": "Kiphire",
+    "latitude": 25.8679,
+    "longitude": 94.7857,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Nagaland",
+    "district": "Kohima",
+    "latitude": 25.6157,
+    "longitude": 93.8104,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Nagaland",
+    "district": "Longleng",
+    "latitude": 26.4899,
+    "longitude": 94.8177,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Nagaland",
+    "district": "Mokokchung",
+    "latitude": 26.4831,
+    "longitude": 94.5261,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Nagaland",
+    "district": "Mon",
+    "latitude": 26.666,
+    "longitude": 95.0139,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Nagaland",
+    "district": "Peren",
+    "latitude": 25.5674,
+    "longitude": 93.7606,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Nagaland",
+    "district": "Phek",
+    "latitude": 25.6513,
+    "longitude": 94.5476,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Nagaland",
+    "district": "Tuensang",
+    "latitude": 26.1973,
+    "longitude": 94.8754,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Nagaland",
+    "district": "Wokha",
+    "latitude": 26.2447,
+    "longitude": 94.173,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Nagaland",
+    "district": "Zunheboto",
+    "latitude": 26.0293,
+    "longitude": 94.4666,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Odisha",
+    "district": "Angul",
+    "latitude": 21.0974,
+    "longitude": 84.8243,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Balangir",
+    "latitude": 20.7042,
+    "longitude": 83.4903,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Balasore",
+    "latitude": 21.4927,
+    "longitude": 86.9335,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Odisha",
+    "district": "Bargarh",
+    "latitude": 21.3335,
+    "longitude": 83.6191,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Bhadrak",
+    "latitude": 20.978,
+    "longitude": 86.6442,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Odisha",
+    "district": "Boudh",
+    "latitude": 20.639,
+    "longitude": 84.1774,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Cuttack",
+    "latitude": 20.3623,
+    "longitude": 85.5618,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Deogarh",
+    "latitude": 21.4335,
+    "longitude": 84.8411,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Dhenkanal",
+    "latitude": 20.8292,
+    "longitude": 85.5685,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Gajapati",
+    "latitude": 19.1863,
+    "longitude": 84.1145,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Ganjam",
+    "latitude": 19.625,
+    "longitude": 84.6518,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Odisha",
+    "district": "Jagatsinghapur",
+    "latitude": 20.1764,
+    "longitude": 86.3642,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Odisha",
+    "district": "Jajpur",
+    "latitude": 20.8673,
+    "longitude": 86.15,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Jharsuguda",
+    "latitude": 21.7985,
+    "longitude": 83.9031,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Kalahandi",
+    "latitude": 19.813,
+    "longitude": 83.1522,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Kandhamal",
+    "latitude": 20.1265,
+    "longitude": 84.0345,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Kendrapara",
+    "latitude": 20.5428,
+    "longitude": 86.6701,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Odisha",
+    "district": "Kendujhar (Keonjhar)",
+    "latitude": 21.6318,
+    "longitude": 85.5969,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Khordha",
+    "latitude": 20.0472,
+    "longitude": 85.5033,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Odisha",
+    "district": "Koraput",
+    "latitude": 18.731,
+    "longitude": 82.7464,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Malkangiri",
+    "latitude": 18.2677,
+    "longitude": 81.912,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Mayurbhanj",
+    "latitude": 21.9118,
+    "longitude": 86.4189,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Nabarangpur",
+    "latitude": 19.6216,
+    "longitude": 82.343,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Nayagarh",
+    "latitude": 20.2324,
+    "longitude": 84.9648,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Nuapada",
+    "latitude": 20.5363,
+    "longitude": 82.5897,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Puri",
+    "latitude": 19.825,
+    "longitude": 85.7296,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Odisha",
+    "district": "Rayagada",
+    "latitude": 19.4339,
+    "longitude": 83.4479,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Sambalpur",
+    "latitude": 21.5523,
+    "longitude": 84.2795,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Sonepur",
+    "latitude": 20.8485,
+    "longitude": 83.8595,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Odisha",
+    "district": "Sundargarh",
+    "latitude": 22.0567,
+    "longitude": 84.4518,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Puducherry",
+    "district": "Karaikal",
+    "latitude": 10.9001,
+    "longitude": 79.7787,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Puducherry",
+    "district": "Mahe",
+    "latitude": 12.0485,
+    "longitude": 75.3118,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Puducherry",
+    "district": "Pondicherry",
+    "latitude": 11.9687,
+    "longitude": 79.8101,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Puducherry",
+    "district": "Yanam",
+    "latitude": 16.7207,
+    "longitude": 82.2387,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Punjab",
+    "district": "Amritsar",
+    "latitude": 31.5681,
+    "longitude": 74.9462,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Barnala",
+    "latitude": 30.3745,
+    "longitude": 75.5487,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Bathinda",
+    "latitude": 30.1796,
+    "longitude": 74.9945,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Faridkot",
+    "latitude": 30.599,
+    "longitude": 74.7519,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Fatehgarh Sahib",
+    "latitude": 30.665,
+    "longitude": 76.3229,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Fazilka",
+    "latitude": 30.4021,
+    "longitude": 74.0284,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Ferozepur",
+    "latitude": 30.9257,
+    "longitude": 74.6131,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Gurdaspur",
+    "latitude": 32.0856,
+    "longitude": 75.4046,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Hoshiarpur",
+    "latitude": 31.6087,
+    "longitude": 75.8994,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Jalandhar",
+    "latitude": 31.2943,
+    "longitude": 75.5023,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Kapurthala",
+    "latitude": 31.386,
+    "longitude": 75.4169,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Ludhiana",
+    "latitude": 30.7922,
+    "longitude": 75.8401,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Mansa",
+    "latitude": 29.8791,
+    "longitude": 75.4618,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Moga",
+    "latitude": 30.7932,
+    "longitude": 75.151,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Muktsar",
+    "latitude": 30.2856,
+    "longitude": 74.5264,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Nawanshahr (Shahid Bhagat Singh Nagar)",
+    "latitude": 31.1245,
+    "longitude": 76.1161,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Pathankot",
+    "latitude": 32.2748,
+    "longitude": 75.6529,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Patiala",
+    "latitude": 30.2411,
+    "longitude": 76.4515,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Rupnagar",
+    "latitude": 31.0071,
+    "longitude": 76.5621,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Sahibzada Ajit Singh Nagar (Mohali)",
+    "latitude": 30.68,
+    "longitude": 76.7221,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Sangrur",
+    "latitude": 30.2108,
+    "longitude": 75.7189,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Punjab",
+    "district": "Tarn Taran",
+    "latitude": 31.4519,
+    "longitude": 74.9278,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Ajmer",
+    "latitude": 26.3162,
+    "longitude": 74.6286,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Alwar",
+    "latitude": 27.6438,
+    "longitude": 76.6597,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Banswara",
+    "latitude": 23.4949,
+    "longitude": 74.3758,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Baran",
+    "latitude": 24.923,
+    "longitude": 76.816,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Barmer",
+    "latitude": 25.5754,
+    "longitude": 71.4723,
+    "terrain_type": "desert"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Bharatpur",
+    "latitude": 27.2672,
+    "longitude": 77.3141,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Bhilwara",
+    "latitude": 25.4915,
+    "longitude": 74.7365,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Bikaner",
+    "latitude": 28.1186,
+    "longitude": 73.0419,
+    "terrain_type": "desert"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Bundi",
+    "latitude": 25.4433,
+    "longitude": 75.7912,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Chittorgarh",
+    "latitude": 24.8896,
+    "longitude": 74.624,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Churu",
+    "latitude": 28.2068,
+    "longitude": 74.6494,
+    "terrain_type": "desert"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Dausa",
+    "latitude": 26.81,
+    "longitude": 76.6117,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Dholpur",
+    "latitude": 26.6929,
+    "longitude": 77.8797,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Dungarpur",
+    "latitude": 23.6787,
+    "longitude": 73.8732,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Hanumangarh",
+    "latitude": 29.367,
+    "longitude": 74.7398,
+    "terrain_type": "desert"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Jaipur",
+    "latitude": 27.156,
+    "longitude": 75.5994,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Jaisalmer",
+    "latitude": 26.9479,
+    "longitude": 70.9127,
+    "terrain_type": "desert"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Jalore",
+    "latitude": 25.3456,
+    "longitude": 72.6156,
+    "terrain_type": "desert"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Jhalawar",
+    "latitude": 24.3186,
+    "longitude": 76.2004,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Jhunjhunu",
+    "latitude": 28.1256,
+    "longitude": 75.398,
+    "terrain_type": "desert"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Jodhpur",
+    "latitude": 26.7336,
+    "longitude": 72.8303,
+    "terrain_type": "desert"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Karauli",
+    "latitude": 26.5013,
+    "longitude": 76.9164,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Kota",
+    "latitude": 25.1958,
+    "longitude": 76.0995,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Nagaur",
+    "latitude": 27.0594,
+    "longitude": 74.238,
+    "terrain_type": "desert"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Pali",
+    "latitude": 25.6103,
+    "longitude": 73.5894,
+    "terrain_type": "desert"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Pratapgarh",
+    "latitude": 25.8771,
+    "longitude": 81.8733,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Rajsamand",
+    "latitude": 25.2682,
+    "longitude": 73.8982,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Sawai Madhopur",
+    "latitude": 26.2003,
+    "longitude": 76.4709,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Sikar",
+    "latitude": 27.6652,
+    "longitude": 75.3826,
+    "terrain_type": "desert"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Sirohi",
+    "latitude": 24.8064,
+    "longitude": 72.7087,
+    "terrain_type": "desert"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Sri Ganganagar",
+    "latitude": 29.9201,
+    "longitude": 73.875,
+    "terrain_type": "desert"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Tonk",
+    "latitude": 26.1244,
+    "longitude": 75.716,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Rajasthan",
+    "district": "Udaipur",
+    "latitude": 24.4577,
+    "longitude": 73.7961,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Sikkim",
+    "district": "East Sikkim",
+    "latitude": 27.3257,
+    "longitude": 88.6122,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Sikkim",
+    "district": "North Sikkim",
+    "latitude": 27.7547,
+    "longitude": 88.4997,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Sikkim",
+    "district": "South Sikkim",
+    "latitude": 27.3049,
+    "longitude": 88.3964,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Sikkim",
+    "district": "West Sikkim",
+    "latitude": 27.3629,
+    "longitude": 88.1851,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Ariyalur",
+    "latitude": 11.1377,
+    "longitude": 79.2102,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Chennai",
+    "latitude": 13.0428,
+    "longitude": 80.2378,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Coimbatore",
+    "latitude": 10.8027,
+    "longitude": 77.0688,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Cuddalore",
+    "latitude": 11.5044,
+    "longitude": 79.3375,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Dharmapuri",
+    "latitude": 12.3196,
+    "longitude": 78.0985,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Dindigul",
+    "latitude": 10.4152,
+    "longitude": 77.7873,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Erode",
+    "latitude": 11.2697,
+    "longitude": 77.3731,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Kanchipuram",
+    "latitude": 12.8352,
+    "longitude": 79.7001,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Kanyakumari",
+    "latitude": 8.179,
+    "longitude": 77.4323,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Karur",
+    "latitude": 10.8089,
+    "longitude": 78.1538,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Krishnagiri",
+    "latitude": 12.5192,
+    "longitude": 78.2138,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Madurai",
+    "latitude": 9.9251,
+    "longitude": 77.9512,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Nagapattinam",
+    "latitude": 10.846,
+    "longitude": 79.6886,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Namakkal",
+    "latitude": 11.2909,
+    "longitude": 78.0718,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Nilgiris",
+    "latitude": 11.4391,
+    "longitude": 76.6158,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Perambalur",
+    "latitude": 11.2732,
+    "longitude": 78.8863,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Pudukkottai",
+    "latitude": 10.2754,
+    "longitude": 78.8505,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Ramanathapuram",
+    "latitude": 9.5063,
+    "longitude": 78.8637,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Salem",
+    "latitude": 11.6331,
+    "longitude": 78.2341,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Sivaganga",
+    "latitude": 9.9504,
+    "longitude": 78.5524,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Thanjavur",
+    "latitude": 10.6454,
+    "longitude": 79.1598,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Theni",
+    "latitude": 9.8569,
+    "longitude": 77.4329,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Thoothukudi (Tuticorin)",
+    "latitude": 8.8355,
+    "longitude": 78.0115,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Tiruchirappalli",
+    "latitude": 10.8155,
+    "longitude": 78.6965,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Tirunelveli",
+    "latitude": 8.7274,
+    "longitude": 77.6838,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Tiruppur",
+    "latitude": 11.1154,
+    "longitude": 77.3546,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Tiruvallur",
+    "latitude": 13.1438,
+    "longitude": 79.9089,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Tiruvannamalai",
+    "latitude": 12.4137,
+    "longitude": 79.1816,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Tiruvarur",
+    "latitude": 10.7727,
+    "longitude": 79.6368,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Vellore",
+    "latitude": 12.721,
+    "longitude": 79.0865,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Viluppuram",
+    "latitude": 11.9631,
+    "longitude": 79.3103,
+    "terrain_type": "coastal"
+  },
+  {
+    "state": "Tamil Nadu",
+    "district": "Virudhunagar",
+    "latitude": 9.4808,
+    "longitude": 77.8621,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Telangana",
+    "district": "Adilabad",
+    "latitude": 19.2982,
+    "longitude": 78.8652,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Bhadradri Kothagudem",
+    "latitude": 17.5511,
+    "longitude": 80.6178,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Hyderabad",
+    "latitude": 17.3844,
+    "longitude": 78.4593,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Jagtial",
+    "latitude": 18.7947,
+    "longitude": 78.9166,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Jangaon",
+    "latitude": 17.726,
+    "longitude": 79.1524,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Jayashankar Bhoopalpally",
+    "latitude": 18.4287,
+    "longitude": 79.8638,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Jogulamba Gadwal",
+    "latitude": 16.235,
+    "longitude": 77.7956,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Kamareddy",
+    "latitude": 18.3204,
+    "longitude": 78.3418,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Karimnagar",
+    "latitude": 18.523,
+    "longitude": 79.4269,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Khammam",
+    "latitude": 17.6955,
+    "longitude": 80.7898,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Komaram Bheem Asifabad",
+    "latitude": 19.3585,
+    "longitude": 79.2841,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Mahabubabad",
+    "latitude": 17.5983,
+    "longitude": 80.0022,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Mahabubnagar",
+    "latitude": 16.7438,
+    "longitude": 77.986,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Mancherial",
+    "latitude": 18.8707,
+    "longitude": 79.4286,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Medak",
+    "latitude": 17.8495,
+    "longitude": 78.2845,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Medchal",
+    "latitude": 17.6297,
+    "longitude": 78.4814,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Nagarkurnool",
+    "latitude": 16.4831,
+    "longitude": 78.3206,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Nalgonda",
+    "latitude": 17.0839,
+    "longitude": 79.3385,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Nirmal",
+    "latitude": 19.0968,
+    "longitude": 78.3441,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Nizamabad",
+    "latitude": 18.5382,
+    "longitude": 78.0966,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Peddapalli",
+    "latitude": 18.6136,
+    "longitude": 79.3744,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Rajanna Sircilla",
+    "latitude": 18.3872,
+    "longitude": 78.8074,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Rangareddy",
+    "latitude": 17.384,
+    "longitude": 78.4564,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Sangareddy",
+    "latitude": 17.6194,
+    "longitude": 78.0816,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Siddipet",
+    "latitude": 18.1048,
+    "longitude": 78.8486,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "latitude": 17.1405,
+    "longitude": 79.6205,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Vikarabad",
+    "latitude": 17.3381,
+    "longitude": 77.9044,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Wanaparthy",
+    "latitude": 16.3674,
+    "longitude": 78.0689,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Warangal (Rural)",
+    "latitude": 17.9591,
+    "longitude": 79.7404,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Warangal (Urban)",
+    "latitude": 17.9591,
+    "longitude": 79.7404,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Telangana",
+    "district": "Yadadri Bhuvanagiri",
+    "latitude": 17.5154,
+    "longitude": 78.8856,
+    "terrain_type": "plateau"
+  },
+  {
+    "state": "Tripura",
+    "district": "Dhalai",
+    "latitude": 23.8421,
+    "longitude": 91.9598,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tripura",
+    "district": "Gomati",
+    "latitude": 23.5333,
+    "longitude": 91.4833,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tripura",
+    "district": "Khowai",
+    "latitude": 24.0796,
+    "longitude": 91.5997,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tripura",
+    "district": "North Tripura",
+    "latitude": 24.0956,
+    "longitude": 92.1195,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tripura",
+    "district": "Sepahijala",
+    "latitude": 23.6058,
+    "longitude": 91.3435,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tripura",
+    "district": "South Tripura",
+    "latitude": 23.354,
+    "longitude": 91.6089,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tripura",
+    "district": "Unakoti",
+    "latitude": 24.332,
+    "longitude": 92.0039,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Tripura",
+    "district": "West Tripura",
+    "latitude": 23.7522,
+    "longitude": 91.4707,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Agra",
+    "latitude": 27.024,
+    "longitude": 78.1301,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Aligarh",
+    "latitude": 27.8793,
+    "longitude": 78.0402,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Allahabad",
+    "latitude": 25.2825,
+    "longitude": 81.9282,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Ambedkar Nagar",
+    "latitude": 26.4101,
+    "longitude": 82.6686,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Amethi (Chatrapati Sahuji Mahraj Nagar)",
+    "latitude": 26.157,
+    "longitude": 81.8052,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Amroha (J.P. Nagar)",
+    "latitude": 12.9073,
+    "longitude": 77.5999,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Auraiya",
+    "latitude": 26.6608,
+    "longitude": 79.3983,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Azamgarh",
+    "latitude": 26.0463,
+    "longitude": 83.0792,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Baghpat",
+    "latitude": 29.0417,
+    "longitude": 77.3001,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Bahraich",
+    "latitude": 27.7367,
+    "longitude": 81.4143,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Ballia",
+    "latitude": 25.878,
+    "longitude": 84.1496,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Balrampur",
+    "latitude": 27.449,
+    "longitude": 82.3859,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Banda",
+    "latitude": 25.4592,
+    "longitude": 80.5635,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Barabanki",
+    "latitude": 20.4359,
+    "longitude": 82.7304,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Bareilly",
+    "latitude": 28.4595,
+    "longitude": 79.3677,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Basti",
+    "latitude": 26.7822,
+    "longitude": 82.5912,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Bhadohi",
+    "latitude": 25.3327,
+    "longitude": 82.4664,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Bijnor",
+    "latitude": 29.4157,
+    "longitude": 78.4523,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Budaun",
+    "latitude": 28.0381,
+    "longitude": 79.1267,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Bulandshahr",
+    "latitude": 28.3971,
+    "longitude": 78.0306,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Chandauli",
+    "latitude": 25.1253,
+    "longitude": 83.2753,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Chitrakoot",
+    "latitude": 25.2202,
+    "longitude": 81.1182,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Deoria",
+    "latitude": 26.4265,
+    "longitude": 83.8261,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Etah",
+    "latitude": 27.6828,
+    "longitude": 78.7181,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Etawah",
+    "latitude": 26.7494,
+    "longitude": 79.0372,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Faizabad",
+    "latitude": 26.6251,
+    "longitude": 82.0686,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Farrukhabad",
+    "latitude": 27.4423,
+    "longitude": 79.4256,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Fatehpur",
+    "latitude": 25.8377,
+    "longitude": 80.7674,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Firozabad",
+    "latitude": 27.1994,
+    "longitude": 78.3827,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Gautam Buddha Nagar",
+    "latitude": 28.3842,
+    "longitude": 77.5234,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Ghaziabad",
+    "latitude": 28.7418,
+    "longitude": 77.6966,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Ghazipur",
+    "latitude": 25.6024,
+    "longitude": 83.5056,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Gonda",
+    "latitude": 27.115,
+    "longitude": 82.052,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Gorakhpur",
+    "latitude": 26.612,
+    "longitude": 83.3622,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Hamirpur",
+    "latitude": 25.7864,
+    "longitude": 79.8483,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Hapur (Panchsheel Nagar)",
+    "latitude": 28.7298,
+    "longitude": 77.7807,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Hardoi",
+    "latitude": 27.3415,
+    "longitude": 80.248,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Hathras",
+    "latitude": 27.5579,
+    "longitude": 78.1942,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Jalaun",
+    "latitude": 26.1114,
+    "longitude": 79.4361,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Jaunpur",
+    "latitude": 25.7975,
+    "longitude": 82.5971,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Jhansi",
+    "latitude": 25.5331,
+    "longitude": 78.8535,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Kannauj",
+    "latitude": 27.0034,
+    "longitude": 79.6605,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Kanpur Dehat",
+    "latitude": 26.4443,
+    "longitude": 79.9804,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Kanpur Nagar",
+    "latitude": 26.411,
+    "longitude": 80.337,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Kanshiram Nagar (Kasganj)",
+    "latitude": 27.8088,
+    "longitude": 78.6458,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Kaushambi",
+    "latitude": 25.5383,
+    "longitude": 81.5228,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Kushinagar (Padrauna)",
+    "latitude": 26.9256,
+    "longitude": 83.9665,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Lakhimpur - Kheri",
+    "latitude": 28.185,
+    "longitude": 80.6561,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Lalitpur",
+    "latitude": 24.7031,
+    "longitude": 78.5756,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Lucknow",
+    "latitude": 26.8353,
+    "longitude": 80.88,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Maharajganj",
+    "latitude": 27.1861,
+    "longitude": 83.5193,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Mahoba",
+    "latitude": 25.365,
+    "longitude": 79.7057,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Mainpuri",
+    "latitude": 27.2059,
+    "longitude": 79.0555,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Mathura",
+    "latitude": 27.6048,
+    "longitude": 77.6236,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Mau",
+    "latitude": 26.0407,
+    "longitude": 83.4866,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Meerut",
+    "latitude": 29.0049,
+    "longitude": 77.7854,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Mirzapur",
+    "latitude": 24.9376,
+    "longitude": 82.6257,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Moradabad",
+    "latitude": 28.8139,
+    "longitude": 78.6756,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Muzaffarnagar",
+    "latitude": 29.4504,
+    "longitude": 77.6052,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Pilibhit",
+    "latitude": 28.5072,
+    "longitude": 80.0052,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Pratapgarh",
+    "latitude": 25.8771,
+    "longitude": 81.8733,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "RaeBareli",
+    "latitude": 26.2309,
+    "longitude": 81.2331,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Rampur",
+    "latitude": 28.7816,
+    "longitude": 79.115,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Saharanpur",
+    "latitude": 29.9894,
+    "longitude": 77.5222,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Sambhal (Bhim Nagar)",
+    "latitude": 28.585,
+    "longitude": 78.5696,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Sant Kabir Nagar",
+    "latitude": 26.7308,
+    "longitude": 83.0181,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Shahjahanpur",
+    "latitude": 27.9701,
+    "longitude": 79.8406,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Shamali (Prabuddh Nagar)",
+    "latitude": 29.4497,
+    "longitude": 77.3096,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Shravasti",
+    "latitude": 27.6326,
+    "longitude": 81.8173,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Siddharth Nagar",
+    "latitude": 27.2101,
+    "longitude": 82.8621,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Sitapur",
+    "latitude": 27.5081,
+    "longitude": 80.8509,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Sonbhadra",
+    "latitude": 24.3901,
+    "longitude": 83.0301,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Sultanpur",
+    "latitude": 26.3222,
+    "longitude": 82.1059,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Unnao",
+    "latitude": 26.5775,
+    "longitude": 80.5419,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "district": "Varanasi",
+    "latitude": 25.376,
+    "longitude": 82.9244,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "Uttarakhand",
+    "district": "Almora",
+    "latitude": 29.7103,
+    "longitude": 79.5419,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Uttarakhand",
+    "district": "Bageshwar",
+    "latitude": 30.0057,
+    "longitude": 79.8019,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Uttarakhand",
+    "district": "Chamoli",
+    "latitude": 30.5063,
+    "longitude": 79.5533,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Uttarakhand",
+    "district": "Champawat",
+    "latitude": 29.2921,
+    "longitude": 80.0532,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Uttarakhand",
+    "district": "Dehradun",
+    "latitude": 30.3244,
+    "longitude": 78.0339,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Uttarakhand",
+    "district": "Haridwar",
+    "latitude": 29.8983,
+    "longitude": 78.0169,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Uttarakhand",
+    "district": "Nainital",
+    "latitude": 29.3974,
+    "longitude": 79.4469,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Uttarakhand",
+    "district": "Pauri Garhwal",
+    "latitude": 29.8865,
+    "longitude": 78.7011,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Uttarakhand",
+    "district": "Pithoragarh",
+    "latitude": 30.1259,
+    "longitude": 80.4144,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Uttarakhand",
+    "district": "Rudraprayag",
+    "latitude": 30.2847,
+    "longitude": 78.9835,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Uttarakhand",
+    "district": "Tehri Garhwal",
+    "latitude": 30.4717,
+    "longitude": 78.4866,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Uttarakhand",
+    "district": "Udham Singh Nagar",
+    "latitude": 29.0505,
+    "longitude": 79.4369,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "Uttarakhand",
+    "district": "Uttarkashi",
+    "latitude": 30.9731,
+    "longitude": 78.5628,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "West Bengal",
+    "district": "Alipurduar",
+    "latitude": 26.4835,
+    "longitude": 89.5229,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "West Bengal",
+    "district": "Bankura",
+    "latitude": 23.1304,
+    "longitude": 87.1835,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "West Bengal",
+    "district": "Birbhum",
+    "latitude": 24.06,
+    "longitude": 87.5537,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "West Bengal",
+    "district": "Burdwan (Bardhaman)",
+    "latitude": 23.2557,
+    "longitude": 87.8569,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "West Bengal",
+    "district": "Cooch Behar",
+    "latitude": 26.3254,
+    "longitude": 89.4451,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "West Bengal",
+    "district": "Dakshin Dinajpur (South Dinajpur)",
+    "latitude": 25.3818,
+    "longitude": 88.5945,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "West Bengal",
+    "district": "Darjeeling",
+    "latitude": 27.0333,
+    "longitude": 88.2667,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "West Bengal",
+    "district": "Hooghly",
+    "latitude": 22.9088,
+    "longitude": 88.3967,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "West Bengal",
+    "district": "Howrah",
+    "latitude": 22.5769,
+    "longitude": 88.3186,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "West Bengal",
+    "district": "Jalpaiguri",
+    "latitude": 26.6645,
+    "longitude": 89.1339,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "West Bengal",
+    "district": "Kalimpong",
+    "latitude": 27.0346,
+    "longitude": 88.6308,
+    "terrain_type": "mountain"
+  },
+  {
+    "state": "West Bengal",
+    "district": "Kolkata",
+    "latitude": 22.5623,
+    "longitude": 88.339,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "West Bengal",
+    "district": "Malda",
+    "latitude": 25.0045,
+    "longitude": 88.1457,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "West Bengal",
+    "district": "Murshidabad",
+    "latitude": 24.2863,
+    "longitude": 88.2759,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "West Bengal",
+    "district": "Nadia",
+    "latitude": 23.4852,
+    "longitude": 88.4667,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "West Bengal",
+    "district": "North 24 Parganas",
+    "latitude": 22.3999,
+    "longitude": 88.7137,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "West Bengal",
+    "district": "Paschim Medinipur (West Medinipur)",
+    "latitude": 22.4211,
+    "longitude": 87.3226,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "West Bengal",
+    "district": "Purba Medinipur (East Medinipur)",
+    "latitude": 22.3008,
+    "longitude": 87.9259,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "West Bengal",
+    "district": "Purulia",
+    "latitude": 23.3306,
+    "longitude": 86.363,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "West Bengal",
+    "district": "South 24 Parganas",
+    "latitude": 22.0808,
+    "longitude": 88.418,
+    "terrain_type": "plains"
+  },
+  {
+    "state": "West Bengal",
+    "district": "Uttar Dinajpur (North Dinajpur)",
+    "latitude": 25.8698,
+    "longitude": 88.1644,
+    "terrain_type": "plains"
+  }
+]

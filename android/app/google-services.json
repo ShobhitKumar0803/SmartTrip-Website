@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "677131579361",
+    "project_id": "smarttrip-india-2026",
+    "storage_bucket": "smarttrip-india-2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:677131579361:android:989d5b76de063bfa096ca0",
+        "android_client_info": {
+          "package_name": "com.smarttrip.india.smarttrip_india"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "677131579361-iiv6vum66jttiprl6aue1rhfoulabor8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.smarttrip.india.smarttrip_india",
+            "certificate_hash": "5d48e0b025e70aad978188fc252146e440e5b4fb"
+          }
+        },
+        {
+          "client_id": "677131579361-snar5j4rqdgdas82v1eo2t5k2qt3n1fj.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAIGjY8OB7kXnsyCYkoGGcBfKOV8kzWxTE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "677131579361-snar5j4rqdgdas82v1eo2t5k2qt3n1fj.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "677131579361-kkiqdiika26midmnigb9hjqnin58id39.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.smarttrip.india.smarttripIndia"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

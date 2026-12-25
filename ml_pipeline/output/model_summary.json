@@ -1,0 +1,162 @@
+{
+  "total_districts": 167,
+  "total_states_and_uts": 24,
+  "total_month_rows": 2004,
+  "score_stats": {
+    "min": 25.8,
+    "max": 94.0,
+    "mean": 62.56
+  },
+  "label_distribution": {
+    "Monsoon / Wet": 814,
+    "Good": 454,
+    "Ideal": 325,
+    "Moderate": 185,
+    "Extreme Heat": 152,
+    "Extreme Cold": 74
+  },
+  "top_10_october": [
+    {
+      "state": "Uttarakhand",
+      "district": "Dehradun",
+      "terrain_type": "mountain",
+      "suitability_score": 82.7,
+      "label": "Good"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "district": "Bhopal",
+      "terrain_type": "plateau",
+      "suitability_score": 82.6,
+      "label": "Good"
+    },
+    {
+      "state": "Chandigarh",
+      "district": "Chandigarh",
+      "terrain_type": "plains",
+      "suitability_score": 81.5,
+      "label": "Good"
+    },
+    {
+      "state": "Rajasthan",
+      "district": "Udaipur",
+      "terrain_type": "plains",
+      "suitability_score": 81.3,
+      "label": "Good"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "district": "Indore",
+      "terrain_type": "plateau",
+      "suitability_score": 80.7,
+      "label": "Good"
+    },
+    {
+      "state": "Rajasthan",
+      "district": "Jaipur",
+      "terrain_type": "plains",
+      "suitability_score": 80.6,
+      "label": "Good"
+    },
+    {
+      "state": "Rajasthan",
+      "district": "Jaisalmer",
+      "terrain_type": "desert",
+      "suitability_score": 80.4,
+      "label": "Good"
+    },
+    {
+      "state": "Delhi",
+      "district": "New Delhi",
+      "terrain_type": "plains",
+      "suitability_score": 80.3,
+      "label": "Good"
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Agra",
+      "terrain_type": "plains",
+      "suitability_score": 79.6,
+      "label": "Good"
+    },
+    {
+      "state": "Chhattisgarh",
+      "district": "Korea (Koriya)",
+      "terrain_type": "plateau",
+      "suitability_score": 79.5,
+      "label": "Good"
+    }
+  ],
+  "bottom_10_july": [
+    {
+      "state": "Bihar",
+      "district": "West Champaran",
+      "terrain_type": "plains",
+      "suitability_score": 33.4,
+      "label": "Monsoon / Wet"
+    },
+    {
+      "state": "Assam",
+      "district": "Kamrup",
+      "terrain_type": "plains",
+      "suitability_score": 33.2,
+      "label": "Monsoon / Wet"
+    },
+    {
+      "state": "Assam",
+      "district": "Majuli",
+      "terrain_type": "plains",
+      "suitability_score": 33.2,
+      "label": "Monsoon / Wet"
+    },
+    {
+      "state": "Assam",
+      "district": "Barpeta",
+      "terrain_type": "plains",
+      "suitability_score": 32.9,
+      "label": "Monsoon / Wet"
+    },
+    {
+      "state": "Assam",
+      "district": "Nalbari",
+      "terrain_type": "plains",
+      "suitability_score": 32.8,
+      "label": "Monsoon / Wet"
+    },
+    {
+      "state": "Assam",
+      "district": "Dhubri",
+      "terrain_type": "plains",
+      "suitability_score": 32.6,
+      "label": "Monsoon / Wet"
+    },
+    {
+      "state": "Bihar",
+      "district": "East Champaran (Motihari)",
+      "terrain_type": "plains",
+      "suitability_score": 31.3,
+      "label": "Monsoon / Wet"
+    },
+    {
+      "state": "Assam",
+      "district": "Karbi Anglong",
+      "terrain_type": "mountain",
+      "suitability_score": 30.1,
+      "label": "Monsoon / Wet"
+    },
+    {
+      "state": "Assam",
+      "district": "Hailakandi",
+      "terrain_type": "mountain",
+      "suitability_score": 29.5,
+      "label": "Monsoon / Wet"
+    },
+    {
+      "state": "Assam",
+      "district": "Cachar",
+      "terrain_type": "mountain",
+      "suitability_score": 29.4,
+      "label": "Monsoon / Wet"
+    }
+  ]
+}
