@@ -510,7 +510,7 @@ export function buildFallbackChatReply(
   const mTemp = formatTemp(tempForMonth(manali, month), useFahrenheit);
   const rTemp = formatTemp(tempForMonth(rishikesh, month), useFahrenheit);
   const cTemp = formatTemp(tempForMonth(coorg, month), useFahrenheit);
-  const windowLabel = month ?? "Best seasonal";
+  const windowLabel = month ?? "the best seasonal";
   return {
     id: nowId,
     isUser: false,

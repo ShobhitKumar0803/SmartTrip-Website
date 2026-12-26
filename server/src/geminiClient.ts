@@ -137,7 +137,7 @@ function buildFallbackChat(params: {
   return {
     id: `bot_${Date.now()}`,
     isUser: false,
-    text: `For ${m ?? "Best seasonal"} travel, Manali (${formatTemp(tempForMonth(manali, m), params.useFahrenheit)}, ${scoreForMonth(manali, m)}/100), Rishikesh (${formatTemp(tempForMonth(rishikesh, m), params.useFahrenheit)}, ${scoreForMonth(rishikesh, m)}/100), and Coorg (${formatTemp(tempForMonth(coorg, m), params.useFahrenheit)}, ${scoreForMonth(coorg, m)}/100) offer distinct climate and budget options.`,
+    text: `For ${m ?? "the best seasonal"} travel, Manali (${formatTemp(tempForMonth(manali, m), params.useFahrenheit)}, ${scoreForMonth(manali, m)}/100), Rishikesh (${formatTemp(tempForMonth(rishikesh, m), params.useFahrenheit)}, ${scoreForMonth(rishikesh, m)}/100), and Coorg (${formatTemp(tempForMonth(coorg, m), params.useFahrenheit)}, ${scoreForMonth(coorg, m)}/100) offer distinct climate and budget options.`,
     timestampLabel: "Just now",
     recommendedDestinationIds: ["manali", "rishikesh", "coorg"],
     recommendedWindow: m ? `${m} window` : "Best seasonal window",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { ArtworkScene } from "@/types/smarttrip";
 
 const SCENE_PALETTES: Record<
@@ -128,14 +129,15 @@ export function DestinationArtwork({
         />
       </svg>
       {showImage ? (
-        <img
-          src={imageUrl}
+        <Image
+          src={imageUrl!}
           alt={alt}
-          loading="lazy"
-          decoding="async"
+          fill
+          unoptimized
+          sizes="(max-width: 768px) 100vw, 400px"
           referrerPolicy="no-referrer"
           onError={() => setFailedUrl(imageUrl || null)}
-          className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300"
+          className="object-cover transition-opacity duration-300"
         />
       ) : null}
     </div>
