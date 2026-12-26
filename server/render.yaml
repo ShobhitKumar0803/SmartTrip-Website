@@ -3,15 +3,14 @@ services:
     name: smarttrip-india-api
     runtime: node
     plan: free
+    branch: main
     rootDir: server
     buildCommand: npm install && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
-      - key: PORT
-        value: "4000"
       - key: CORS_ORIGIN
-        value: https://smarttrip-india-2026.web.app,https://smarttrip-india-2026.firebaseapp.com
+        value: https://smarttrip-india-2026.web.app,https://smarttrip-india-2026.firebaseapp.com,http://localhost:3000
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL

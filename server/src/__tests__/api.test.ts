@@ -5,12 +5,26 @@ import { createApp } from "../app.js";
 describe("SmartTrip India Express API", () => {
   const app = createApp();
 
-  it("returns health status with ML catalog count", async () => {
-    const res = await request(app).get("/api/health");
+  it("returns health status with ML catalog count and allows Firebase Hosting CORS", async () => {
+    const res = await request(app)
+      .get("/api/health")
+      .set("Origin", "https://smarttrip-india-2026.web.app");
     expect(res.status).toBe(200);
+    expect(res.headers["access-control-allow-origin"]).toBe(
+      "https://smarttrip-india-2026.web.app"
+    );
     expect(res.body.status).toBe("ok");
+    expect(typeof res.body.geminiConfigured).toBe("boolean");
     expect(res.body.coreDestinations).toBe(11);
     expect(res.body.totalCatalog).toBeGreaterThan(250);
+
+    const fbRes = await request(app)
+      .get("/api/health")
+      .set("Origin", "https://smarttrip-india-2026.firebaseapp.com");
+    expect(fbRes.status).toBe(200);
+    expect(fbRes.headers["access-control-allow-origin"]).toBe(
+      "https://smarttrip-india-2026.firebaseapp.com"
+    );
   });
 
   it("returns destinations with Manali Oct score 92 and temp 22", async () => {

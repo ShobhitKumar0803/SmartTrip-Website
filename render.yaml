@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: smarttrip-india-api
+    runtime: node
+    plan: free
+    branch: main
+    rootDir: server
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: CORS_ORIGIN
+        value: https://smarttrip-india-2026.web.app,https://smarttrip-india-2026.firebaseapp.com,http://localhost:3000
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: IMAGE_API_BASE_URL
+        value: https://smarttrip-india-image-api.onrender.com
