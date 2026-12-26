@@ -631,6 +631,8 @@ class _AiPlannerScreenState extends State<AiPlannerScreen> {
                         const SizedBox(height: 8),
                         ...msg.recommendedDestinationIds.map((destId) {
                           final dest = appState.destinationById(destId);
+                          final cardMonth =
+                              msg.contextMonth ?? appState.selectedMonth;
                           return Padding(
                             padding: const EdgeInsets.only(top: 6),
                             child: Material(
@@ -660,9 +662,8 @@ class _AiPlannerScreenState extends State<AiPlannerScreen> {
                                     children: [
                                       DestinationArtwork(
                                         scene: dest.scene,
-                                        imageUrl: dest.imageUrlForMonth(
-                                          appState.selectedMonth,
-                                        ),
+                                        imageUrl:
+                                            dest.imageUrlForMonth(cardMonth),
                                         width: 48,
                                         height: 48,
                                         borderRadius: BorderRadius.circular(8),
@@ -687,7 +688,7 @@ class _AiPlannerScreenState extends State<AiPlannerScreen> {
                                             ),
                                             const SizedBox(height: 2),
                                             Text(
-                                              '${dest.state} · ${appState.formatBudget(dest.idealBudgetInr)} · ${appState.formatTemp(dest.tempForMonth(appState.selectedMonth))}',
+                                              '${dest.state} · ${appState.formatBudget(dest.idealBudgetInr)} · ${appState.formatTemp(dest.tempForMonth(cardMonth))}',
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
                                               style: const TextStyle(
@@ -700,9 +701,7 @@ class _AiPlannerScreenState extends State<AiPlannerScreen> {
                                       ),
                                       const SizedBox(width: 8),
                                       ScoreBadge(
-                                        score: dest.scoreForMonth(
-                                          appState.selectedMonth,
-                                        ),
+                                        score: dest.scoreForMonth(cardMonth),
                                         showIcon: false,
                                       ),
                                     ],
@@ -1084,7 +1083,7 @@ class _AiPlannerScreenState extends State<AiPlannerScreen> {
             _buildStatusBanner(
               message: appState.lastItineraryError!,
               isLoading: appState.isItineraryLoading,
-              onRetry: () => unawaited(appState.generateItinerary()),
+              onRetry: () => unawaited(appState.retryItinerary()),
             ),
           ],
           const SizedBox(height: 10),

@@ -1,1 +1,60 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"smarttrip-india-2026","appId":"1:677131579361:android:989d5b76de063bfa096ca0","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"smarttrip-india-2026","configurations":{"android":"1:677131579361:android:989d5b76de063bfa096ca0","ios":"1:677131579361:ios:7b7cbe0fe77ccced096ca0","web":"1:677131579361:web:5a59af5b2ae4fd31096ca0"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "smarttrip-india-2026",
+          "appId": "1:677131579361:android:989d5b76de063bfa096ca0",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "smarttrip-india-2026",
+          "configurations": {
+            "android": "1:677131579361:android:989d5b76de063bfa096ca0",
+            "ios": "1:677131579361:ios:7b7cbe0fe77ccced096ca0",
+            "web": "1:677131579361:web:5a59af5b2ae4fd31096ca0"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "public": "web/out",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "headers": [
+      {
+        "source": "/_next/static/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      },
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "SAMEORIGIN"
+          }
+        ]
+      }
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

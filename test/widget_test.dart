@@ -930,6 +930,11 @@ void main() {
       'https://images.example.com/media/places/manali.jpg',
     );
 
+    expect(
+      CustomImageApiService.envBaseUrl,
+      'https://smarttrip-india-image-api.onrender.com',
+    );
+
     final offlineState = AppState(
       authService: MockAuthService(),
       firestoreService: MockFirestoreService(),
@@ -952,5 +957,121 @@ void main() {
     expect(find.byType(DestinationArtwork), findsWidgets);
     expect(find.byType(CustomPaint), findsWidgets);
     expect(find.textContaining('Offline art'), findsWidgets);
+  });
+
+  test('GeminiAiService.classifyError distinguishes attestation, quota, and network errors',
+      () {
+    expect(
+      GeminiAiService.classifyError(
+        Exception('PlayCore IntegrityService UNRECOGNIZED_VERSION'),
+      ),
+      contains('Play Integrity attestation rejected'),
+    );
+    expect(
+      GeminiAiService.classifyError(
+        Exception('FirebaseAppCheck token rejected'),
+      ),
+      contains('Firebase App Check rejected request'),
+    );
+    expect(
+      GeminiAiService.classifyError(Exception('HTTP 429 quota exceeded')),
+      contains('quota exceeded'),
+    );
+    expect(
+      GeminiAiService.classifyError(Exception('SocketException: host lookup')),
+      contains('Network unavailable'),
+    );
+  });
+
+  testWidgets(
+      'Manali Oct temperature stays consistent across AI Chat, cards, and Build Itinerary',
+      (tester) async {
+    final remoteKulluMonths = [
+      const RemoteMonthlyWeather(
+        month: 10,
+        monthName: 'Oct',
+        avgTempC: 2.0,
+        minTempC: -3.0,
+        maxTempC: 7.0,
+        avgRainfallMm: 22.0,
+        rainyDaysRatio: 5.0,
+        avgWindKmh: 8.0,
+        tempSpreadC: 10.0,
+        suitabilityScore: 49.0,
+        label: 'Chilly',
+      ),
+      const RemoteMonthlyWeather(
+        month: 11,
+        monthName: 'Nov',
+        avgTempC: -2.0,
+        minTempC: -7.0,
+        maxTempC: 3.0,
+        avgRainfallMm: 18.0,
+        rainyDaysRatio: 4.0,
+        avgWindKmh: 7.0,
+        tempSpreadC: 10.0,
+        suitabilityScore: 52.0,
+        label: 'Cold',
+      ),
+    ];
+
+    final firestore = MockFirestoreService(
+      destinations: [
+        FirestoreWeatherProfile(
+          id: 'manali',
+          districtId: 'himachal-pradesh-kullu',
+          name: 'Manali',
+          state: 'Himachal Pradesh',
+          district: 'Kullu',
+          terrainType: 'mountain',
+          latitude: 32.24,
+          longitude: 77.19,
+          bestMonth: 'Nov',
+          bestScore: 51.9,
+          avgTempC: -2.0,
+          rainRisk: 'Low',
+          monthlyScores: remoteKulluMonths,
+        ),
+      ],
+    );
+
+    var retryPrepCalls = 0;
+    final state = AppState(
+      authService: MockAuthService(),
+      firestoreService: firestore,
+      aiService: const MockAiService(),
+      onPrepareAiRetry: () async {
+        retryPrepCalls++;
+      },
+    );
+    await state.continueAsGuest();
+    await state.loadRemoteDestinations();
+
+    await tester.pumpWidget(
+      SmartTripApp(initialAppState: state, skipSplash: true),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('AI Planner'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Best hill station in October under ₹15k'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('2°C, 49/100'), findsOneWidget);
+    expect(find.textContaining('22°C'), findsNothing);
+    expect(find.textContaining('49/100'), findsWidgets);
+
+    await tester.tap(find.text('Retry'));
+    await tester.pumpAndSettle();
+    expect(retryPrepCalls, 1);
+
+    await state.retryItinerary();
+    expect(retryPrepCalls, 2);
+    final manaliPlan = state.generatedItinerary!;
+    expect(
+      manaliPlan.days.first.activity,
+      contains('~2°C'),
+    );
   });
 }

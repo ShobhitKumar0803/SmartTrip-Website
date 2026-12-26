@@ -4,6 +4,7 @@ import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'firebase_options.dart';
 import 'screens/auth_screen.dart';
@@ -17,22 +18,60 @@ import 'services/place_photo_service.dart';
 import 'state/app_state.dart';
 import 'theme/app_theme.dart';
 
+const MethodChannel _integrityChannel = MethodChannel('smarttrip/app_integrity');
+const bool _forceAppCheck = bool.fromEnvironment(
+  'ENABLE_APP_CHECK',
+  defaultValue: false,
+);
+
+Future<bool> _shouldActivateAndroidAppCheck() async {
+  if (_forceAppCheck) {
+    return true;
+  }
+  if (kDebugMode) {
+    return false;
+  }
+  if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
+    return true;
+  }
+  try {
+    final installer = await _integrityChannel
+        .invokeMethod<String>('getInstallerPackageName')
+        .timeout(const Duration(milliseconds: 500));
+    final fromPlayStore = installer == 'com.android.vending';
+    if (!fromPlayStore) {
+      debugPrint(
+        'FirebaseAppCheck skipped on non-Play-Store install (installer=$installer).',
+      );
+    }
+    return fromPlayStore;
+  } catch (e) {
+    debugPrint('Installer lookup failed; skipping AppCheck activation: $e');
+    return false;
+  }
+}
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   var firebaseReady = false;
+  var appCheckActivated = false;
   try {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
     firebaseReady = true;
-    try {
-      await FirebaseAppCheck.instance.activate(
-        providerAndroid: kDebugMode
-            ? const AndroidDebugProvider()
-            : const AndroidPlayIntegrityProvider(),
-      );
-    } catch (e) {
-      debugPrint('FirebaseAppCheck activation error: $e');
+    final shouldActivateAppCheck = await _shouldActivateAndroidAppCheck();
+    if (shouldActivateAppCheck) {
+      try {
+        await FirebaseAppCheck.instance.activate(
+          providerAndroid: kDebugMode
+              ? const AndroidDebugProvider()
+              : const AndroidPlayIntegrityProvider(),
+        );
+        appCheckActivated = true;
+      } catch (e) {
+        debugPrint('FirebaseAppCheck activation error: $e');
+      }
     }
   } catch (e) {
     debugPrint('Firebase initialization error: $e');
@@ -45,6 +84,17 @@ Future<void> main() async {
         firebaseReady ? CloudFirestoreService() : MockFirestoreService(),
     aiService: firebaseReady ? GeminiAiService() : MockAiService(),
     placePhotoService: CustomImageApiService(),
+    onPrepareAiRetry: appCheckActivated
+        ? () async {
+            try {
+              await FirebaseAppCheck.instance
+                  .getToken(true)
+                  .timeout(const Duration(seconds: 5));
+            } catch (e) {
+              debugPrint('AppCheck token refresh on retry failed: $e');
+            }
+          }
+        : null,
   );
   await appState.restoreSession();
   if (firebaseReady) {

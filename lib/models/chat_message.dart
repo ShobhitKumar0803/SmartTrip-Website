@@ -12,6 +12,7 @@ class ChatMessage {
   final List<String> recommendedDestinationIds;
   final String? recommendedWindow;
   final String? weatherReasoning;
+  final String? contextMonth;
   final AiResponseSource source;
   final String? diagnosticMessage;
 
@@ -23,6 +24,7 @@ class ChatMessage {
     this.recommendedDestinationIds = const [],
     this.recommendedWindow,
     this.weatherReasoning,
+    this.contextMonth,
     this.source = AiResponseSource.demo,
     this.diagnosticMessage,
   });
@@ -30,6 +32,7 @@ class ChatMessage {
   ChatMessage copyWith({
     AiResponseSource? source,
     String? diagnosticMessage,
+    String? contextMonth,
   }) {
     return ChatMessage(
       id: id,
@@ -39,6 +42,7 @@ class ChatMessage {
       recommendedDestinationIds: recommendedDestinationIds,
       recommendedWindow: recommendedWindow,
       weatherReasoning: weatherReasoning,
+      contextMonth: contextMonth ?? this.contextMonth,
       source: source ?? this.source,
       diagnosticMessage: diagnosticMessage ?? this.diagnosticMessage,
     );

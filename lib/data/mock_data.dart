@@ -624,28 +624,129 @@ class MockData {
       recommendedDestinationIds: ['manali', 'udaipur'],
       recommendedWindow: 'Oct – Nov window',
       weatherReasoning:
-          'Post-monsoon skies across North & West India offer 88–92/100 comfort scores with minimal rain risk.',
+          'Post-monsoon skies across North & West India offer crisp visibility and low rainfall risk.',
       source: AiResponseSource.demo,
     ),
   ];
 
-  static ChatMessage buildAssistantReply(String query) {
+  static String? inferMonthFromQuery(String query) {
     final lower = query.toLowerCase();
+    const aliases = {
+      'january': 'Jan',
+      'jan': 'Jan',
+      'february': 'Feb',
+      'feb': 'Feb',
+      'march': 'Mar',
+      'mar': 'Mar',
+      'april': 'Apr',
+      'apr': 'Apr',
+      'may': 'May',
+      'june': 'Jun',
+      'jun': 'Jun',
+      'july': 'Jul',
+      'jul': 'Jul',
+      'august': 'Aug',
+      'aug': 'Aug',
+      'september': 'Sep',
+      'sep': 'Sep',
+      'october': 'Oct',
+      'oct': 'Oct',
+      'november': 'Nov',
+      'nov': 'Nov',
+      'december': 'Dec',
+      'dec': 'Dec',
+    };
+    for (final entry in aliases.entries) {
+      if (RegExp('\\b${entry.key}\\b').hasMatch(lower)) {
+        return entry.value;
+      }
+    }
+    return null;
+  }
+
+  static Destination _pickCatalogDestination(
+    String id,
+    List<Destination>? catalog,
+  ) {
+    if (catalog != null) {
+      for (final d in catalog) {
+        if (d.id == id) {
+          return d;
+        }
+      }
+    }
+    for (final d in destinations) {
+      if (d.id == id) {
+        return d;
+      }
+    }
+    return destinations.first;
+  }
+
+  static String _formatContextTemp(int tempC, bool useFahrenheit) {
+    if (!useFahrenheit) {
+      return '$tempC°C';
+    }
+    return '${(tempC * 9 / 5 + 32).round()}°F';
+  }
+
+  static String _formatInr(int inr) {
+    final str = inr.toString();
+    if (str.length <= 3) {
+      return '₹$str';
+    }
+    final lastThree = str.substring(str.length - 3);
+    final rest = str.substring(0, str.length - 3);
+    final buffer = StringBuffer();
+    for (var i = 0; i < rest.length; i++) {
+      if (i > 0 && (rest.length - i) % 2 == 0) {
+        buffer.write(',');
+      }
+      buffer.write(rest[i]);
+    }
+    return '₹${buffer.toString()},$lastThree';
+  }
+
+  static int _rainForMonth(Destination dest, String month) {
+    for (final point in dest.monthlyHistory) {
+      if (point.month == month) {
+        return point.rainfallMm;
+      }
+    }
+    return 20;
+  }
+
+  static ChatMessage buildAssistantReply(
+    String query, {
+    List<Destination>? catalog,
+    String? selectedMonth,
+    bool useFahrenheit = false,
+  }) {
+    final lower = query.toLowerCase();
+    final queryMonth = inferMonthFromQuery(query) ?? selectedMonth;
 
     if (lower.contains('rajasthan') ||
         lower.contains('jaipur') ||
         lower.contains('udaipur') ||
         lower.contains('heritage')) {
-      return const ChatMessage(
+      final udaipur = _pickCatalogDestination('udaipur', catalog);
+      final jaipur = _pickCatalogDestination('jaipur', catalog);
+      final month = queryMonth ?? udaipur.bestMonth;
+      final uTemp = _formatContextTemp(udaipur.tempForMonth(month), useFahrenheit);
+      final jTemp = _formatContextTemp(jaipur.tempForMonth(month), useFahrenheit);
+      final uScore = udaipur.scoreForMonth(month);
+      final jScore = jaipur.scoreForMonth(month);
+      return ChatMessage(
         id: 'ai_rajasthan',
         isUser: false,
         text:
-            'For a weather-safe Rajasthan circuit, pair Jaipur and Udaipur in October–November. Daytime highs stay near 27–28°C with under 15 mm historical rain.',
+            'For a weather-safe Rajasthan circuit in $month, pair Udaipur ($uTemp, $uScore/100) and Jaipur ($jTemp, $jScore/100).',
         timestampLabel: 'Just now',
-        recommendedDestinationIds: ['udaipur', 'jaipur'],
-        recommendedWindow: 'Oct 18 – Nov 12 (5 days)',
+        recommendedDestinationIds: const ['udaipur', 'jaipur'],
+        recommendedWindow: '$month heritage window',
         weatherReasoning:
-            'Monsoon retreats by late September, leaving brimming lakes in Udaipur and pleasant morning fort climbs in Jaipur.',
+            'Historical $month data shows ${_rainForMonth(udaipur, month)} mm rain in Udaipur and ${_rainForMonth(jaipur, month)} mm in Jaipur with ${udaipur.rainRisk.toLowerCase()} rain risk.',
+        contextMonth: month,
         source: AiResponseSource.fallback,
       );
     }
@@ -655,16 +756,22 @@ class MockData {
         lower.contains('andaman') ||
         lower.contains('island') ||
         lower.contains('feb')) {
-      return const ChatMessage(
+      final andaman = _pickCatalogDestination('andaman', catalog);
+      final goa = _pickCatalogDestination('goa', catalog);
+      final month = queryMonth ?? andaman.bestMonth;
+      final aTemp = _formatContextTemp(andaman.tempForMonth(month), useFahrenheit);
+      final gTemp = _formatContextTemp(goa.tempForMonth(month), useFahrenheit);
+      return ChatMessage(
         id: 'ai_beach',
         isUser: false,
         text:
-            'Andaman scores 91/100 in February with calm turquoise lagoons and low crowds, while Goa shines in early December before holiday surcharges.',
+            'Andaman scores ${andaman.scoreForMonth(month)}/100 in $month ($aTemp) with calm turquoise lagoons, while Goa averages $gTemp (${goa.scoreForMonth(month)}/100).',
         timestampLabel: 'Just now',
-        recommendedDestinationIds: ['andaman', 'goa'],
-        recommendedWindow: 'Feb 05 – Feb 18',
+        recommendedDestinationIds: const ['andaman', 'goa'],
+        recommendedWindow: '$month coastal window',
         weatherReasoning:
-            'Northeast trade winds keep sea swells calm and underwater visibility high across Havelock and Neil Islands.',
+            'Historical $month rainfall sits near ${_rainForMonth(andaman, month)} mm in Andaman and ${_rainForMonth(goa, month)} mm in Goa.',
+        contextMonth: month,
         source: AiResponseSource.fallback,
       );
     }
@@ -673,16 +780,22 @@ class MockData {
         lower.contains('rain') ||
         lower.contains('leh') ||
         lower.contains('ladakh')) {
-      return const ChatMessage(
+      final leh = _pickCatalogDestination('leh', catalog);
+      final udaipur = _pickCatalogDestination('udaipur', catalog);
+      final month = queryMonth ?? leh.bestMonth;
+      final lTemp = _formatContextTemp(leh.tempForMonth(month), useFahrenheit);
+      final uTemp = _formatContextTemp(udaipur.tempForMonth(month), useFahrenheit);
+      return ChatMessage(
         id: 'ai_monsoon',
         isUser: false,
         text:
-            'Leh sits in the Himalayan rain shadow, keeping rainfall near 14 mm even in July. For weekend monsoon-safe heritage, Udaipur also holds up well.',
+            'Leh sits in the Himalayan rain shadow around $lTemp (${leh.scoreForMonth(month)}/100 in $month) with ${_rainForMonth(leh, month)} mm historical rain. Udaipur averages $uTemp (${udaipur.scoreForMonth(month)}/100).',
         timestampLabel: 'Just now',
-        recommendedDestinationIds: ['leh', 'udaipur'],
-        recommendedWindow: 'Jul 08 – Jul 24',
+        recommendedDestinationIds: const ['leh', 'udaipur'],
+        recommendedWindow: '$month rain-safe window',
         weatherReasoning:
-            'High-altitude dry air keeps mountain passes open while southern plains experience peak monsoon showers.',
+            'High-altitude dry air keeps mountain passes clear around Leh (${leh.rainRisk.toLowerCase()} rain risk).',
+        contextMonth: month,
         source: AiResponseSource.fallback,
       );
     }
@@ -693,30 +806,47 @@ class MockData {
         lower.contains('oct') ||
         lower.contains('15k') ||
         lower.contains('budget')) {
-      return const ChatMessage(
+      final manali = _pickCatalogDestination('manali', catalog);
+      final munnar = _pickCatalogDestination('munnar', catalog);
+      final month = queryMonth ?? 'Oct';
+      final mTemp = _formatContextTemp(manali.tempForMonth(month), useFahrenheit);
+      final muTemp = _formatContextTemp(munnar.tempForMonth(month), useFahrenheit);
+      final mScore = manali.scoreForMonth(month);
+      final muScore = munnar.scoreForMonth(month);
+      return ChatMessage(
         id: 'ai_hills',
         isUser: false,
         text:
-            'Manali (₹12,500) and Munnar (₹11,000) both fit comfortably under ₹15k with crisp mountain air and post-monsoon greenery.',
+            'Manali (${_formatInr(manali.idealBudgetInr)}) and Munnar (${_formatInr(munnar.idealBudgetInr)}) both fit under ₹15k for $month ($mTemp, $mScore/100 and $muTemp, $muScore/100).',
         timestampLabel: 'Just now',
-        recommendedDestinationIds: ['manali', 'munnar'],
-        recommendedWindow: 'Oct 10 – Oct 24',
+        recommendedDestinationIds: const ['manali', 'munnar'],
+        recommendedWindow: '$month mountain window',
         weatherReasoning:
-            'Manali hits 92/100 suitability in October during Kullu Dussehra with clear 22°C afternoons and low rain risk.',
+            'In $month, Manali averages $mTemp (${_rainForMonth(manali, month)} mm rain) during ${manali.topEvent}, while Munnar averages $muTemp.',
+        contextMonth: month,
         source: AiResponseSource.fallback,
       );
     }
 
-    return const ChatMessage(
+    final manali = _pickCatalogDestination('manali', catalog);
+    final rishikesh = _pickCatalogDestination('rishikesh', catalog);
+    final coorg = _pickCatalogDestination('coorg', catalog);
+    final month = queryMonth ?? selectedMonth;
+    final mTemp = _formatContextTemp(manali.tempForMonth(month), useFahrenheit);
+    final rTemp = _formatContextTemp(rishikesh.tempForMonth(month), useFahrenheit);
+    final cTemp = _formatContextTemp(coorg.tempForMonth(month), useFahrenheit);
+    final windowLabel = month ?? 'Best seasonal';
+    return ChatMessage(
       id: 'ai_general',
       isUser: false,
       text:
-          'Based on seasonal comfort and value, Manali, Rishikesh, and Coorg stand out with crisp air, steady sunshine, and strong budget fit.',
+          'For $windowLabel travel, Manali ($mTemp, ${manali.scoreForMonth(month)}/100), Rishikesh ($rTemp, ${rishikesh.scoreForMonth(month)}/100), and Coorg ($cTemp, ${coorg.scoreForMonth(month)}/100) offer distinct climate and budget options.',
       timestampLabel: 'Just now',
-      recommendedDestinationIds: ['manali', 'rishikesh', 'coorg'],
-      recommendedWindow: 'Best 4–5 day shoulder window',
+      recommendedDestinationIds: const ['manali', 'rishikesh', 'coorg'],
+      recommendedWindow: month == null ? 'Best seasonal window' : '$month window',
       weatherReasoning:
-          '8-year historical averages show under 25 mm monthly rain and daytime comfort between 20°C and 24°C.',
+          'Temperatures above reflect the active ${month ?? 'peak'} monthly weather profile across each destination.',
+      contextMonth: month,
       source: AiResponseSource.fallback,
     );
   }

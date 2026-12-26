@@ -16,12 +16,14 @@ class AppState extends ChangeNotifier {
   final FirestoreService _firestoreService;
   final AiService _aiService;
   final PlacePhotoService _placePhotoService;
+  final Future<void> Function()? onPrepareAiRetry;
 
   AppState({
     AuthService? authService,
     FirestoreService? firestoreService,
     AiService? aiService,
     PlacePhotoService? placePhotoService,
+    this.onPrepareAiRetry,
   })  : _authService = authService ?? MockAuthService(),
         _firestoreService = firestoreService ?? MockFirestoreService(),
         _aiService = aiService ?? MockAiService(),
@@ -875,9 +877,14 @@ class AppState extends ChangeNotifier {
       );
     } catch (e) {
       debugPrint('AppState.sendChatMessage error: $e');
-      reply = MockData.buildAssistantReply(trimmed).copyWith(
+      reply = MockData.buildAssistantReply(
+        trimmed,
+        catalog: knownDestinations,
+        selectedMonth: _selectedMonth,
+        useFahrenheit: _useFahrenheit,
+      ).copyWith(
         source: AiResponseSource.fallback,
-        diagnosticMessage: 'AI request failed: $e',
+        diagnosticMessage: GeminiAiService.classifyError(e),
       );
     }
 
@@ -897,6 +904,7 @@ class AppState extends ChangeNotifier {
         recommendedDestinationIds: reply.recommendedDestinationIds,
         recommendedWindow: reply.recommendedWindow,
         weatherReasoning: reply.weatherReasoning,
+        contextMonth: reply.contextMonth,
         source: reply.source,
         diagnosticMessage: reply.diagnosticMessage,
       ),
@@ -907,8 +915,17 @@ class AppState extends ChangeNotifier {
 
   Future<void> retryLastChatMessage() async {
     final query = _lastChatQuery;
-    if (query == null || query.trim().isEmpty) {
+    if (query == null || query.trim().isEmpty || _isAiChatLoading) {
       return;
+    }
+    _lastChatError = null;
+    notifyListeners();
+    if (onPrepareAiRetry != null) {
+      try {
+        await onPrepareAiRetry!();
+      } catch (e) {
+        debugPrint('AppState.retryLastChatMessage prepare error: $e');
+      }
     }
     await sendChatMessage(query, appendUserMessage: false);
   }
@@ -936,6 +953,22 @@ class AppState extends ChangeNotifier {
   void setBuilderStyle(String style) {
     _builderStyle = style;
     notifyListeners();
+  }
+
+  Future<void> retryItinerary() async {
+    if (_isItineraryLoading) {
+      return;
+    }
+    _lastItineraryError = null;
+    notifyListeners();
+    if (onPrepareAiRetry != null) {
+      try {
+        await onPrepareAiRetry!();
+      } catch (e) {
+        debugPrint('AppState.retryItinerary prepare error: $e');
+      }
+    }
+    await generateItinerary();
   }
 
   Future<void> generateItinerary() async {

@@ -39,11 +39,13 @@ abstract class PlacePhotoService {
 }
 
 class CustomImageApiService implements PlacePhotoService {
+  static const String defaultBaseUrl =
+      'https://smarttrip-india-image-api.onrender.com';
   static const String placeholderBaseUrl =
       'https://<YOUR-RENDER-SERVICE>.onrender.com';
   static const String envBaseUrl = String.fromEnvironment(
     'IMAGE_API_BASE_URL',
-    defaultValue: placeholderBaseUrl,
+    defaultValue: defaultBaseUrl,
   );
   static const String _debugEmulatorBaseUrl = 'http://10.0.2.2:8000';
   static const String _prefsKey = 'smarttrip_place_photo_cache_v2';
@@ -72,7 +74,7 @@ class CustomImageApiService implements PlacePhotoService {
   CustomImageApiService({
     String? baseUrl,
     http.Client? client,
-    this.timeout = const Duration(seconds: 6),
+    this.timeout = const Duration(seconds: 10),
     this.maxRetries = 1,
     bool? allowEmulatorFallback,
   })  : baseUrl = (baseUrl ?? envBaseUrl).trim().replaceAll(RegExp(r'/+$'), ''),

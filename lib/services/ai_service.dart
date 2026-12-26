@@ -61,7 +61,12 @@ class MockAiService implements AiService {
     required AiPlannerContext context,
     List<ChatMessage> history = const [],
   }) async {
-    return MockData.buildAssistantReply(query).copyWith(
+    return MockData.buildAssistantReply(
+      query,
+      catalog: context.destinations,
+      selectedMonth: context.selectedMonth,
+      useFahrenheit: context.useFahrenheit,
+    ).copyWith(
       source: AiResponseSource.fallback,
       diagnosticMessage: reason,
     );
@@ -114,17 +119,25 @@ class GeminiAiService implements AiService {
     this.modelName = primaryModel,
   });
 
-  String _summarizeError(Object error) {
+  static String classifyError(Object error, {
+    Duration timeout = const Duration(seconds: 20),
+    String modelName = primaryModel,
+  }) {
     final raw = error.toString();
     final lower = raw.toLowerCase();
     if (error is TimeoutException || lower.contains('timeout')) {
       return 'Gemini request timed out after ${timeout.inSeconds}s.';
     }
+    if (lower.contains('integrity') ||
+        lower.contains('playcore') ||
+        lower.contains('unrecognized_version') ||
+        lower.contains('play_store_not_found')) {
+      return 'Play Integrity attestation rejected (sideloaded install or unlinked SHA-256).';
+    }
     if (lower.contains('appcheck') ||
         lower.contains('app check') ||
-        lower.contains('integrity') ||
         lower.contains('attestation')) {
-      return 'Firebase App Check attestation failed on this build.';
+      return 'Firebase App Check rejected request (verify Play Integrity or debug token).';
     }
     if (error is ServiceApiNotEnabled ||
         lower.contains('firebasevertexai.googleapis.com') ||
@@ -134,11 +147,15 @@ class GeminiAiService implements AiService {
     if (error is InvalidApiKey || lower.contains('api_key_invalid')) {
       return 'Firebase API key was rejected for Gemini.';
     }
-    if (error is QuotaExceeded || lower.contains('quota')) {
-      return 'Gemini API quota exceeded.';
+    if (error is QuotaExceeded ||
+        lower.contains('quota') ||
+        lower.contains('429') ||
+        lower.contains('resource_exhausted')) {
+      return 'Gemini API quota exceeded. Please try again shortly.';
     }
     if (lower.contains('socketexception') ||
         lower.contains('failed host lookup') ||
+        lower.contains('unable to resolve host') ||
         lower.contains('network')) {
       return 'Network unavailable while contacting Gemini.';
     }
@@ -150,6 +167,10 @@ class GeminiAiService implements AiService {
       return 'Gemini error: ${compact.substring(0, 110)}…';
     }
     return 'Gemini error: $compact';
+  }
+
+  String _summarizeError(Object error) {
+    return classifyError(error, timeout: timeout, modelName: modelName);
   }
 
   bool _shouldRetryWithSecondary(Object error) {
@@ -313,7 +334,12 @@ class GeminiAiService implements AiService {
       final reasoningText = decoded['weatherReasoning']?.toString().trim();
 
       if (matchedIds.isEmpty) {
-        final fallbackReply = MockData.buildAssistantReply(query);
+        final fallbackReply = MockData.buildAssistantReply(
+          query,
+          catalog: context.destinations,
+          selectedMonth: context.selectedMonth,
+          useFahrenheit: context.useFahrenheit,
+        );
         matchedIds.addAll(
           fallbackReply.recommendedDestinationIds
               .where(knownIds.contains)
@@ -332,6 +358,7 @@ class GeminiAiService implements AiService {
         weatherReasoning: reasoningText != null && reasoningText.isNotEmpty
             ? reasoningText
             : null,
+        contextMonth: MockData.inferMonthFromQuery(query) ?? context.selectedMonth,
         source: AiResponseSource.liveGemini,
       );
     } catch (e, st) {
