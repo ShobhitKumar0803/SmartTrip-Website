@@ -191,4 +191,74 @@ describe("SmartTrip India Express API", () => {
     expect(res.body.text).toContain("Manali");
     expect(res.body.recommendedDestinationIds).toEqual(["manali", "munnar"]);
   });
+
+  it("declines obvious off-topic queries without calling Gemini or attaching recommendations", async () => {
+    process.env.GEMINI_API_KEY = "AIzaTestFakeSecretKeyValue1234567890";
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    const dogRes = await request(app)
+      .post("/api/ai/chat")
+      .send({ query: "what is a dog" });
+
+    expect(dogRes.status).toBe(200);
+    expect(dogRes.body.text).toContain("SmartTrip AI");
+    expect(dogRes.body.recommendedDestinationIds).toEqual([]);
+    expect(dogRes.body.weatherReasoning).toBeUndefined();
+    expect(dogRes.body.isTravelRelated).toBe(false);
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    const treeRes = await request(app)
+      .post("/api/ai/chat")
+      .send({ query: "what is a tree" });
+
+    expect(treeRes.status).toBe(200);
+    expect(treeRes.body.recommendedDestinationIds).toEqual([]);
+    expect(treeRes.body.weatherReasoning).toBeUndefined();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("handles Gemini isTravelRelated=false refusal with empty recommendations and no weatherReasoning", async () => {
+    process.env.GEMINI_API_KEY = "AIzaTestFakeSecretKeyValue1234567890";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            candidates: [
+              {
+                content: {
+                  parts: [
+                    {
+                      text: JSON.stringify({
+                        isTravelRelated: false,
+                        reply:
+                          "I am SmartTrip AI and only help with India travel planning.",
+                        recommendedWindow: "Ignored window",
+                        weatherReasoning: "Should be stripped",
+                        recommendedDestinationIds: ["manali"],
+                      }),
+                    },
+                  ],
+                },
+              },
+            ],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        )
+      )
+    );
+
+    const res = await request(app)
+      .post("/api/ai/chat")
+      .send({ query: "Tell me something interesting about clouds" });
+
+    expect(res.status).toBe(200);
+    expect(res.body.source).toBe("liveGemini");
+    expect(res.body.isTravelRelated).toBe(false);
+    expect(res.body.text).toContain("SmartTrip AI");
+    expect(res.body.recommendedDestinationIds).toEqual([]);
+    expect(res.body.weatherReasoning).toBeUndefined();
+    expect(res.body.recommendedWindow).toBeUndefined();
+  });
 });

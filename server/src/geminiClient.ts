@@ -20,8 +20,63 @@ export interface ChatResponsePayload {
   recommendedWindow?: string;
   weatherReasoning?: string;
   contextMonth?: MonthCode | null;
+  isTravelRelated?: boolean;
   source: "liveGemini" | "fallback";
   diagnosticMessage?: string;
+}
+
+const OFF_TOPIC_REFUSAL_MESSAGE =
+  "I'm SmartTrip AI, your India travel planner! I can only help with Indian destinations, weather & seasonal scores, trip itineraries, budgets, transport, stays, food, local culture, and packing. Try asking about places like Manali, Goa, or Rajasthan.";
+
+const TRAVEL_DOMAIN_SIGNAL_RE =
+  /\b(india|indian|trip|trips|travel|traveling|travelling|tour|tourism|itinerary|itineraries|plan|planning|planner|vacation|holiday|getaway|weekend|destination|destinations|place|places|visit|explore|sightseeing|weather|climate|season|seasonal|temperature|temp|rain|rainfall|monsoon|winter|summer|autumn|spring|snow|crowd|crowds|budget|cost|price|prices|expense|hotel|hotels|stay|stays|resort|resorts|hostel|homestay|flight|flights|train|trains|bus|buses|drive|road|route|routes|transport|pack|packing|clothes|clothing|food|cuisine|restaurant|festival|festivals|temple|temples|fort|forts|palace|palaces|beach|beaches|hill|hills|mountain|mountains|valley|valleys|lake|lakes|trek|trekking|hiking|rafting|safari|camp|camping|airport|station|honeymoon|solo|family|couple|friends|days|day|inr|rupees|delhi|mumbai|bengaluru|bangalore|kolkata|chennai|hyderabad|pune|kerala|rajasthan|himachal|ladakh|uttarakhand|kashmir|sikkim|meghalaya|assam|varanasi|agra|shimla|mussoorie|nainital|kasol|spiti|hampi|mysore|ooty|kodaikanal|pondicherry|andaman|goa|manali|udaipur|jaipur|munnar|leh|rishikesh|coorg|darjeeling|alleppey|bhopal|kullu|pangong|solang|cardamom)\b/i;
+
+const OBVIOUS_OFF_TOPIC_RE =
+  /^\s*(what is|what's|whats|who is|who was|define|definition of|meaning of|explain|solve|calculate|compute|convert|write|generate|debug|fix|translate|summarize)\b|\b(python|javascript|typescript|java|c\+\+|html|css|sql|react|node\.js|algorithm|coding|program|programming|compiler|regex|equation|calculus|algebra|geometry|math|derivative|integral|homework|assignment|essay|poem|poetry|joke|riddle|politics|election|president|prime minister|parliament|stock market|crypto|bitcoin|ethereum|dog|dogs|cat|cats|tree|trees|animal|animals|biology|physics|chemistry|photosynthesis|gravity|planet|universe)\b|^\s*\d+\s*[\+\-\*\/\%\^]\s*\d+/i;
+
+const CATALOG_NAME_TOKENS = new Set(
+  ALL_DESTINATIONS.flatMap((d) => [
+    d.name.toLowerCase(),
+    d.state.toLowerCase(),
+  ]).filter((token) => token.length >= 3)
+);
+
+export function isOffTopicQuery(query: string): boolean {
+  const trimmed = query.trim();
+  if (!trimmed) {
+    return false;
+  }
+  const lower = trimmed.toLowerCase();
+  if (inferMonthFromQuery(lower) !== null) {
+    return false;
+  }
+  if (TRAVEL_DOMAIN_SIGNAL_RE.test(lower) || /₹|\b\d+\s*k\b/i.test(lower)) {
+    return false;
+  }
+  for (const token of CATALOG_NAME_TOKENS) {
+    if (lower.includes(token)) {
+      return false;
+    }
+  }
+  return OBVIOUS_OFF_TOPIC_RE.test(lower);
+}
+
+function buildOffTopicRefusal(params: {
+  source: "liveGemini" | "fallback";
+  text?: string;
+  diagnosticMessage?: string;
+}): ChatResponsePayload {
+  return {
+    id: `bot_${Date.now()}`,
+    isUser: false,
+    text: params.text?.trim() || OFF_TOPIC_REFUSAL_MESSAGE,
+    timestampLabel: "Just now",
+    recommendedDestinationIds: [],
+    contextMonth: null,
+    isTravelRelated: false,
+    source: params.source,
+    diagnosticMessage: params.diagnosticMessage,
+  };
 }
 
 export interface ItineraryDayPayload {
@@ -370,6 +425,13 @@ export async function handleChatWithGemini(params: {
   travelPreferences: string[];
   history: Array<{ isUser: boolean; text: string }>;
 }): Promise<ChatResponsePayload> {
+  if (isOffTopicQuery(params.query)) {
+    return buildOffTopicRefusal({
+      source: "fallback",
+      diagnosticMessage: "Off-topic query declined by SmartTrip travel guardrail.",
+    });
+  }
+
   const apiKey = (process.env.GEMINI_API_KEY || "").trim();
   if (!apiKey) {
     return buildFallbackChat({
@@ -386,7 +448,14 @@ export async function handleChatWithGemini(params: {
     return `- id=${dest.id} | ${dest.name} (${dest.state}) | ${m}: ${scoreForMonth(dest, m)}/100, temp=${formatTemp(tempForMonth(dest, m), params.useFahrenheit)}, rainRisk=${dest.rainRisk}, budget=₹${dest.idealBudgetInr}`;
   }).join("\n");
 
-  const systemInstruction = `You are SmartTrip India AI. Return JSON with keys: reply (string), recommendedWindow (string), weatherReasoning (string), recommendedDestinationIds (array of 1-3 catalog ids).\nCatalog:\n${catalogLines}`;
+  const systemInstruction = [
+    "You are SmartTrip India AI, strictly dedicated to travel in India.",
+    "Allowed topics ONLY: Indian destinations, weather, seasons, itineraries, trip budgets, transport, stays, food, local culture, and packing.",
+    "Strictly refuse ANY off-topic prompt (including general trivia, coding, math, definitions such as 'what is a dog' or 'what is a tree', politics, or homework).",
+    "Return JSON with keys: isTravelRelated (boolean), reply (string), recommendedWindow (string), weatherReasoning (string), recommendedDestinationIds (array of 1-3 catalog ids).",
+    "If the prompt is off-topic, set isTravelRelated to false, recommendedDestinationIds to [], recommendedWindow to '', weatherReasoning to '', and set reply to a brief, polite SmartTrip-branded message redirecting the user back to India trip planning.",
+    `Catalog:\n${catalogLines}`,
+  ].join("\n");
   const historyText = params.history
     .slice(-6)
     .map((h) => `${h.isUser ? "User" : "Assistant"}: ${h.text}`)
@@ -403,6 +472,12 @@ export async function handleChatWithGemini(params: {
     });
   }
   const parsed = result.data;
+  if (parsed.isTravelRelated === false) {
+    return buildOffTopicRefusal({
+      source: "liveGemini",
+      text: typeof parsed.reply === "string" ? parsed.reply : undefined,
+    });
+  }
   if (typeof parsed.reply !== "string" || !parsed.reply.trim()) {
     console.error("[Gemini] Chat JSON missing reply field", {
       model: result.model,
@@ -431,14 +506,15 @@ export async function handleChatWithGemini(params: {
     timestampLabel: "Just now",
     recommendedDestinationIds: validIds.length > 0 ? validIds : ["manali"],
     recommendedWindow:
-      typeof parsed.recommendedWindow === "string"
-        ? parsed.recommendedWindow
+      typeof parsed.recommendedWindow === "string" && parsed.recommendedWindow.trim()
+        ? parsed.recommendedWindow.trim()
         : undefined,
     weatherReasoning:
-      typeof parsed.weatherReasoning === "string"
-        ? parsed.weatherReasoning
+      typeof parsed.weatherReasoning === "string" && parsed.weatherReasoning.trim()
+        ? parsed.weatherReasoning.trim()
         : undefined,
     contextMonth: inferMonthFromQuery(params.query) ?? params.selectedMonth,
+    isTravelRelated: true,
     source: "liveGemini",
   };
 }
