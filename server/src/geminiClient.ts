@@ -200,7 +200,7 @@ function buildFallbackItinerary(params: {
   };
 }
 
-export const DEFAULT_GEMINI_MODEL = "gemini-flash-latest";
+export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 export function resolveGeminiModel(): string {
   const raw = (process.env.GEMINI_MODEL || "").trim().replace(/^models\//i, "");
