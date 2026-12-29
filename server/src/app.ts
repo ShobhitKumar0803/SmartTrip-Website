@@ -12,7 +12,11 @@ import {
   scoreForMonth,
   tempForMonth,
 } from "./data.js";
-import { handleChatWithGemini, handleItineraryWithGemini } from "./geminiClient.js";
+import {
+  handleChatWithGemini,
+  handleItineraryWithGemini,
+  resolveGeminiModel,
+} from "./geminiClient.js";
 import { runPythonPredict } from "./mlBridge.js";
 
 const MonthEnum = z.enum(MONTHS);
@@ -105,6 +109,7 @@ export function createApp() {
       coreDestinations: CORE_DESTINATIONS.length,
       totalCatalog: ALL_DESTINATIONS.length,
       geminiConfigured: Boolean((process.env.GEMINI_API_KEY || "").trim()),
+      geminiModel: resolveGeminiModel(),
       imageApiUrl:
         process.env.IMAGE_API_BASE_URL ||
         "https://smarttrip-india-image-api.onrender.com",

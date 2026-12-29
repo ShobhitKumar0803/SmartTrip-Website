@@ -200,23 +200,53 @@ function buildFallbackItinerary(params: {
   };
 }
 
+export const DEFAULT_GEMINI_MODEL = "gemini-flash-latest";
+
+export function resolveGeminiModel(): string {
+  const raw = (process.env.GEMINI_MODEL || "").trim().replace(/^models\//i, "");
+  return raw || DEFAULT_GEMINI_MODEL;
+}
+
+function sanitizeDiagnosticText(input: string, maxLen = 220): string {
+  const cleaned = input
+    .replace(/([?&]key=)[^&\s"']+/gi, "$1[REDACTED]")
+    .replace(/AIza[0-9A-Za-z_-]{20,}/g, "[REDACTED]")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (cleaned.length <= maxLen) {
+    return cleaned;
+  }
+  return `${cleaned.slice(0, maxLen - 3)}...`;
+}
+
+type GeminiCallResult =
+  | { ok: true; data: Record<string, unknown>; model: string }
+  | { ok: false; diagnostic: string; model: string };
+
 async function callGeminiJson(params: {
   systemInstruction: string;
   prompt: string;
-}): Promise<Record<string, unknown> | null> {
+}): Promise<GeminiCallResult> {
+  const model = resolveGeminiModel();
   const apiKey = (process.env.GEMINI_API_KEY || "").trim();
   if (!apiKey) {
-    return null;
+    return {
+      ok: false,
+      model,
+      diagnostic: "GEMINI_API_KEY not configured on server",
+    };
   }
-  const model = (process.env.GEMINI_MODEL || "gemini-2.5-flash").trim();
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 16000);
   try {
     const res = await fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey,
+      },
       signal: controller.signal,
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: params.systemInstruction }] },
@@ -228,27 +258,108 @@ async function callGeminiJson(params: {
       }),
     });
     clearTimeout(timer);
+    const rawBody = await res.text();
     if (!res.ok) {
-      throw new Error(`Gemini HTTP ${res.status}`);
+      let errorCode: number | string = res.status;
+      let errorStatus = "";
+      let errorMessage = rawBody || res.statusText || "Upstream error";
+      try {
+        const errJson = JSON.parse(rawBody) as {
+          error?: { code?: number; message?: string; status?: string };
+        };
+        if (errJson.error) {
+          errorCode = errJson.error.code ?? res.status;
+          errorStatus = errJson.error.status || "";
+          errorMessage = errJson.error.message || errorMessage;
+        }
+      } catch {
+      }
+      const safeMessage = sanitizeDiagnosticText(errorMessage);
+      console.error("[Gemini] Upstream HTTP error", {
+        model,
+        httpStatus: res.status,
+        errorCode,
+        errorStatus: errorStatus || undefined,
+        message: safeMessage,
+      });
+      const codeLabel = errorStatus
+        ? `HTTP ${res.status} (${errorCode}/${errorStatus})`
+        : `HTTP ${res.status} (code ${errorCode})`;
+      return {
+        ok: false,
+        model,
+        diagnostic: `Gemini ${codeLabel} for ${model}: ${safeMessage}`,
+      };
     }
-    const json = (await res.json()) as {
+
+    const json = JSON.parse(rawBody) as {
+      promptFeedback?: { blockReason?: string };
       candidates?: Array<{
+        finishReason?: string;
         content?: { parts?: Array<{ text?: string }> };
       }>;
     };
     const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text || "";
     if (!rawText.trim()) {
-      return null;
+      const reason =
+        json.promptFeedback?.blockReason ||
+        json.candidates?.[0]?.finishReason ||
+        "empty candidate";
+      console.error("[Gemini] Empty response payload", {
+        model,
+        reason,
+      });
+      return {
+        ok: false,
+        model,
+        diagnostic: `Gemini returned empty content (${sanitizeDiagnosticText(reason)}) for ${model}`,
+      };
     }
     const start = rawText.indexOf("{");
     const end = rawText.lastIndexOf("}");
     if (start === -1 || end <= start) {
-      return null;
+      console.error("[Gemini] Non-JSON text payload", {
+        model,
+        preview: sanitizeDiagnosticText(rawText, 120),
+      });
+      return {
+        ok: false,
+        model,
+        diagnostic: `Gemini returned non-JSON payload for ${model}`,
+      };
     }
-    return JSON.parse(rawText.slice(start, end + 1)) as Record<string, unknown>;
-  } catch {
+    const parsed = JSON.parse(rawText.slice(start, end + 1)) as Record<
+      string,
+      unknown
+    >;
+    return { ok: true, data: parsed, model };
+  } catch (err) {
     clearTimeout(timer);
-    return null;
+    const errObj = err as {
+      name?: string;
+      code?: string;
+      message?: string;
+      cause?: { code?: string; message?: string };
+    };
+    const name = errObj?.name || "Error";
+    const code = errObj?.cause?.code || errObj?.code;
+    const rawMsg =
+      name === "AbortError"
+        ? "Request timed out after 16000ms"
+        : errObj?.cause?.message || errObj?.message || "Unknown network error";
+    const safeMsg = sanitizeDiagnosticText(rawMsg);
+    console.error("[Gemini] Request failed", {
+      model,
+      name,
+      code: code || undefined,
+      message: safeMsg,
+    });
+    const codeSuffix = code ? ` [${code}]` : "";
+    return {
+      ok: false,
+      model,
+      diagnostic: `Gemini request failed (${name}${codeSuffix}) for ${model}: ${safeMsg}`,
+    };
   }
 }
 
@@ -282,14 +393,25 @@ export async function handleChatWithGemini(params: {
     .join("\n");
   const prompt = `${historyText ? `${historyText}\n` : ""}Current user question: ${params.query}`;
 
-  const parsed = await callGeminiJson({ systemInstruction, prompt });
-  if (!parsed || typeof parsed.reply !== "string" || !parsed.reply.trim()) {
+  const result = await callGeminiJson({ systemInstruction, prompt });
+  if (!result.ok) {
     return buildFallbackChat({
       query: params.query,
       selectedMonth: params.selectedMonth,
       useFahrenheit: params.useFahrenheit,
-      diagnosticMessage:
-        "Gemini service unavailable; using deterministic travel intelligence.",
+      diagnosticMessage: `${result.diagnostic}; using deterministic travel intelligence.`,
+    });
+  }
+  const parsed = result.data;
+  if (typeof parsed.reply !== "string" || !parsed.reply.trim()) {
+    console.error("[Gemini] Chat JSON missing reply field", {
+      model: result.model,
+    });
+    return buildFallbackChat({
+      query: params.query,
+      selectedMonth: params.selectedMonth,
+      useFahrenheit: params.useFahrenheit,
+      diagnosticMessage: `Gemini response omitted reply field (${result.model}); using deterministic travel intelligence.`,
     });
   }
 
@@ -355,17 +477,30 @@ export async function handleItineraryWithGemini(params: {
     "You are SmartTrip India AI Itinerary Planner. Return JSON with keys: dateRangeLabel (string), note (string), days (array of {dayNumber, title, activity, isSunny}).";
   const prompt = `Create a ${params.daysCount}-day itinerary for ${destination.name}, ${destination.state} in ${params.month}. Travel style: ${params.travelStyle}. Budget: ₹${params.budgetInr}. Weather suitability: ${score}/100, avg temp ${temp}, rain risk ${destination.rainRisk}.`;
 
-  const parsed = await callGeminiJson({ systemInstruction, prompt });
-  const rawDays = parsed?.days;
-  if (!parsed || !Array.isArray(rawDays) || rawDays.length === 0) {
+  const result = await callGeminiJson({ systemInstruction, prompt });
+  if (!result.ok) {
     return buildFallbackItinerary({
       destination,
       month: params.month,
       daysCount: params.daysCount,
       budgetInr: params.budgetInr,
       travelStyle: params.travelStyle,
-      diagnosticMessage:
-        "Gemini service unavailable; using deterministic itinerary planner.",
+      diagnosticMessage: `${result.diagnostic}; using deterministic itinerary planner.`,
+    });
+  }
+  const parsed = result.data;
+  const rawDays = parsed.days;
+  if (!Array.isArray(rawDays) || rawDays.length === 0) {
+    console.error("[Gemini] Itinerary JSON missing days array", {
+      model: result.model,
+    });
+    return buildFallbackItinerary({
+      destination,
+      month: params.month,
+      daysCount: params.daysCount,
+      budgetInr: params.budgetInr,
+      travelStyle: params.travelStyle,
+      diagnosticMessage: `Gemini response omitted itinerary days (${result.model}); using deterministic itinerary planner.`,
     });
   }
 
