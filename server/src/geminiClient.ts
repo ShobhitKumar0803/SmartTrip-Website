@@ -256,10 +256,108 @@ function buildFallbackItinerary(params: {
 }
 
 export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+const TOTAL_GEMINI_BUDGET_MS = 16000;
+const MIN_ATTEMPT_BUDGET_MS = 2000;
+const MAX_ATTEMPT_TIMEOUT_MS = 9000;
+const AI_CACHE_TTL_MS = 5 * 60 * 1000;
+const MAX_AI_CACHE_ENTRIES = 200;
+const TRANSIENT_HTTP_STATUSES = new Set([408, 429, 500, 502, 503, 504]);
+
+interface CacheEntry<T> {
+  expiresAt: number;
+  payload: T;
+}
+
+const chatResponseCache = new Map<string, CacheEntry<ChatResponsePayload>>();
+const itineraryResponseCache = new Map<
+  string,
+  CacheEntry<ItineraryResponsePayload>
+>();
+
+export function clearAiResponseCache(): void {
+  chatResponseCache.clear();
+  itineraryResponseCache.clear();
+}
+
+function getCachedValue<T>(
+  cache: Map<string, CacheEntry<T>>,
+  key: string
+): T | null {
+  const entry = cache.get(key);
+  if (!entry) {
+    return null;
+  }
+  if (Date.now() > entry.expiresAt) {
+    cache.delete(key);
+    return null;
+  }
+  return entry.payload;
+}
+
+function setCachedValue<T>(
+  cache: Map<string, CacheEntry<T>>,
+  key: string,
+  payload: T
+): void {
+  if (cache.size >= MAX_AI_CACHE_ENTRIES) {
+    const oldestKey = cache.keys().next().value;
+    if (oldestKey !== undefined) {
+      cache.delete(oldestKey);
+    }
+  }
+  cache.set(key, {
+    expiresAt: Date.now() + AI_CACHE_TTL_MS,
+    payload,
+  });
+}
+
+function normalizeCacheText(value: string): string {
+  return value.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+function buildChatCacheKey(params: {
+  query: string;
+  selectedMonth: MonthCode | null;
+  useFahrenheit: boolean;
+  travelPreferences: string[];
+  history: Array<{ isUser: boolean; text: string }>;
+}): string {
+  const normalizedQuery = normalizeCacheText(params.query);
+  const prefs = [...params.travelPreferences]
+    .map((p) => normalizeCacheText(p))
+    .sort()
+    .join(",");
+  const histTail = params.history
+    .slice(-4)
+    .map((h) => `${h.isUser ? "u" : "a"}:${normalizeCacheText(h.text)}`)
+    .join("|");
+  return `chat|${normalizedQuery}|${params.selectedMonth || "any"}|${params.useFahrenheit ? "F" : "C"}|${prefs}|${histTail}`;
+}
+
+function buildItineraryCacheKey(params: {
+  destinationId: string;
+  month: MonthCode;
+  daysCount: number;
+  budgetInr: number;
+  travelStyle: string;
+  useFahrenheit: boolean;
+}): string {
+  return `itin|${params.destinationId.trim().toLowerCase()}|${params.month}|${params.daysCount}|${Math.round(params.budgetInr)}|${normalizeCacheText(params.travelStyle)}|${params.useFahrenheit ? "F" : "C"}`;
+}
 
 export function resolveGeminiModel(): string {
   const raw = (process.env.GEMINI_MODEL || "").trim().replace(/^models\//i, "");
   return raw || DEFAULT_GEMINI_MODEL;
+}
+
+export function resolveFallbackGeminiModel(primaryModel: string): string | null {
+  const raw = (process.env.GEMINI_FALLBACK_MODEL || "")
+    .trim()
+    .replace(/^models\//i, "");
+  if (!raw || raw === primaryModel) {
+    return null;
+  }
+  return raw;
 }
 
 function sanitizeDiagnosticText(input: string, maxLen = 220): string {
@@ -274,27 +372,32 @@ function sanitizeDiagnosticText(input: string, maxLen = 220): string {
   return `${cleaned.slice(0, maxLen - 3)}...`;
 }
 
+function sleepWithBudget(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 type GeminiCallResult =
   | { ok: true; data: Record<string, unknown>; model: string }
-  | { ok: false; diagnostic: string; model: string };
+  | {
+      ok: false;
+      diagnostic: string;
+      model: string;
+      retryable: boolean;
+      allowFailover: boolean;
+    };
 
-async function callGeminiJson(params: {
+async function callSingleGeminiAttempt(params: {
+  model: string;
+  apiKey: string;
   systemInstruction: string;
   prompt: string;
+  timeoutMs: number;
 }): Promise<GeminiCallResult> {
-  const model = resolveGeminiModel();
-  const apiKey = (process.env.GEMINI_API_KEY || "").trim();
-  if (!apiKey) {
-    return {
-      ok: false,
-      model,
-      diagnostic: "GEMINI_API_KEY not configured on server",
-    };
-  }
+  const { model, apiKey, timeoutMs } = params;
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 16000);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(endpoint, {
       method: "POST",
@@ -340,10 +443,13 @@ async function callGeminiJson(params: {
       const codeLabel = errorStatus
         ? `HTTP ${res.status} (${errorCode}/${errorStatus})`
         : `HTTP ${res.status} (code ${errorCode})`;
+      const isTransient = TRANSIENT_HTTP_STATUSES.has(res.status);
       return {
         ok: false,
         model,
         diagnostic: `Gemini ${codeLabel} for ${model}: ${safeMessage}`,
+        retryable: isTransient,
+        allowFailover: isTransient || res.status === 404,
       };
     }
 
@@ -368,6 +474,8 @@ async function callGeminiJson(params: {
         ok: false,
         model,
         diagnostic: `Gemini returned empty content (${sanitizeDiagnosticText(reason)}) for ${model}`,
+        retryable: false,
+        allowFailover: true,
       };
     }
     const start = rawText.indexOf("{");
@@ -381,6 +489,8 @@ async function callGeminiJson(params: {
         ok: false,
         model,
         diagnostic: `Gemini returned non-JSON payload for ${model}`,
+        retryable: false,
+        allowFailover: true,
       };
     }
     const parsed = JSON.parse(rawText.slice(start, end + 1)) as Record<
@@ -400,7 +510,7 @@ async function callGeminiJson(params: {
     const code = errObj?.cause?.code || errObj?.code;
     const rawMsg =
       name === "AbortError"
-        ? "Request timed out after 16000ms"
+        ? `Request timed out after ${timeoutMs}ms`
         : errObj?.cause?.message || errObj?.message || "Unknown network error";
     const safeMsg = sanitizeDiagnosticText(rawMsg);
     console.error("[Gemini] Request failed", {
@@ -414,8 +524,85 @@ async function callGeminiJson(params: {
       ok: false,
       model,
       diagnostic: `Gemini request failed (${name}${codeSuffix}) for ${model}: ${safeMsg}`,
+      retryable: true,
+      allowFailover: true,
     };
   }
+}
+
+async function callGeminiJson(params: {
+  systemInstruction: string;
+  prompt: string;
+}): Promise<GeminiCallResult> {
+  const primaryModel = resolveGeminiModel();
+  const apiKey = (process.env.GEMINI_API_KEY || "").trim();
+  if (!apiKey) {
+    return {
+      ok: false,
+      model: primaryModel,
+      diagnostic: "GEMINI_API_KEY not configured on server",
+      retryable: false,
+      allowFailover: false,
+    };
+  }
+
+  const deadline = Date.now() + TOTAL_GEMINI_BUDGET_MS;
+  let lastResult: GeminiCallResult = {
+    ok: false,
+    model: primaryModel,
+    diagnostic: `Gemini request budget exceeded for ${primaryModel}`,
+    retryable: false,
+    allowFailover: false,
+  };
+
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const remaining = deadline - Date.now();
+    if (remaining < MIN_ATTEMPT_BUDGET_MS) {
+      break;
+    }
+    const timeoutMs = Math.min(MAX_ATTEMPT_TIMEOUT_MS, remaining);
+    lastResult = await callSingleGeminiAttempt({
+      model: primaryModel,
+      apiKey,
+      systemInstruction: params.systemInstruction,
+      prompt: params.prompt,
+      timeoutMs,
+    });
+    if (lastResult.ok) {
+      return lastResult;
+    }
+    if (!lastResult.retryable || attempt === 1) {
+      break;
+    }
+    const jitterMs = 150 + Math.floor(Math.random() * 200);
+    if (deadline - Date.now() <= MIN_ATTEMPT_BUDGET_MS + jitterMs) {
+      break;
+    }
+    await sleepWithBudget(jitterMs);
+  }
+
+  const fallbackModel = resolveFallbackGeminiModel(primaryModel);
+  if (
+    !lastResult.ok &&
+    lastResult.allowFailover &&
+    fallbackModel &&
+    deadline - Date.now() >= MIN_ATTEMPT_BUDGET_MS
+  ) {
+    const remaining = deadline - Date.now();
+    const failoverResult = await callSingleGeminiAttempt({
+      model: fallbackModel,
+      apiKey,
+      systemInstruction: params.systemInstruction,
+      prompt: params.prompt,
+      timeoutMs: Math.min(MAX_ATTEMPT_TIMEOUT_MS, remaining),
+    });
+    if (failoverResult.ok) {
+      return failoverResult;
+    }
+    return failoverResult;
+  }
+
+  return lastResult;
 }
 
 export async function handleChatWithGemini(params: {
@@ -441,6 +628,15 @@ export async function handleChatWithGemini(params: {
       diagnosticMessage:
         "GEMINI_API_KEY not configured on server; using deterministic travel intelligence.",
     });
+  }
+
+  const chatCacheKey = buildChatCacheKey(params);
+  const cachedChat = getCachedValue(chatResponseCache, chatCacheKey);
+  if (cachedChat) {
+    return {
+      ...cachedChat,
+      id: `bot_${Date.now()}`,
+    };
   }
 
   const catalogLines = CORE_DESTINATIONS.map((dest) => {
@@ -499,7 +695,7 @@ export async function handleChatWithGemini(params: {
     .filter((id) => knownIds.has(id))
     .slice(0, 3);
 
-  return {
+  const liveChatResponse: ChatResponsePayload = {
     id: `bot_${Date.now()}`,
     isUser: false,
     text: parsed.reply.trim(),
@@ -517,6 +713,8 @@ export async function handleChatWithGemini(params: {
     isTravelRelated: true,
     source: "liveGemini",
   };
+  setCachedValue(chatResponseCache, chatCacheKey, liveChatResponse);
+  return liveChatResponse;
 }
 
 export async function handleItineraryWithGemini(params: {
@@ -542,6 +740,25 @@ export async function handleItineraryWithGemini(params: {
       diagnosticMessage:
         "GEMINI_API_KEY not configured on server; using deterministic itinerary planner.",
     });
+  }
+
+  const itineraryCacheKey = buildItineraryCacheKey({
+    destinationId: destination.id,
+    month: params.month,
+    daysCount: params.daysCount,
+    budgetInr: params.budgetInr,
+    travelStyle: params.travelStyle,
+    useFahrenheit: params.useFahrenheit,
+  });
+  const cachedItinerary = getCachedValue(
+    itineraryResponseCache,
+    itineraryCacheKey
+  );
+  if (cachedItinerary) {
+    return {
+      ...cachedItinerary,
+      id: `gen_${Date.now()}`,
+    };
   }
 
   const score = scoreForMonth(destination, params.month);
@@ -593,7 +810,7 @@ export async function handleItineraryWithGemini(params: {
     });
 
   const endDay = 11 + params.daysCount;
-  return {
+  const liveItineraryResponse: ItineraryResponsePayload = {
     id: `gen_${Date.now()}`,
     destinationId: destination.id,
     destinationName: destination.name,
@@ -613,4 +830,10 @@ export async function handleItineraryWithGemini(params: {
     days,
     source: "liveGemini",
   };
+  setCachedValue(
+    itineraryResponseCache,
+    itineraryCacheKey,
+    liveItineraryResponse
+  );
+  return liveItineraryResponse;
 }

@@ -1,7 +1,11 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import request from "supertest";
 import { createApp } from "../app.js";
-import { DEFAULT_GEMINI_MODEL, resolveGeminiModel } from "../geminiClient.js";
+import {
+  DEFAULT_GEMINI_MODEL,
+  clearAiResponseCache,
+  resolveGeminiModel,
+} from "../geminiClient.js";
 
 describe("SmartTrip India Express API", () => {
   const app = createApp();
@@ -9,6 +13,8 @@ describe("SmartTrip India Express API", () => {
   afterEach(() => {
     delete process.env.GEMINI_API_KEY;
     delete process.env.GEMINI_MODEL;
+    delete process.env.GEMINI_FALLBACK_MODEL;
+    clearAiResponseCache();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
@@ -260,5 +266,154 @@ describe("SmartTrip India Express API", () => {
     expect(res.body.recommendedDestinationIds).toEqual([]);
     expect(res.body.weatherReasoning).toBeUndefined();
     expect(res.body.recommendedWindow).toBeUndefined();
+  });
+
+  it("retries transient 503 responses and succeeds on retry", async () => {
+    process.env.GEMINI_API_KEY = "AIzaTestFakeSecretKeyValue1234567890";
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            error: { code: 503, status: "UNAVAILABLE", message: "Busy" },
+          }),
+          { status: 503, headers: { "Content-Type": "application/json" } }
+        )
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            candidates: [
+              {
+                content: {
+                  parts: [
+                    {
+                      text: JSON.stringify({
+                        isTravelRelated: true,
+                        reply: "Manali in October is crisp at 22°C.",
+                        recommendedWindow: "Oct 10 – Oct 24",
+                        weatherReasoning: "Clear skies after monsoon.",
+                        recommendedDestinationIds: ["manali"],
+                      }),
+                    },
+                  ],
+                },
+              },
+            ],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        )
+      );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const res = await request(app)
+      .post("/api/ai/chat")
+      .send({ query: "Manali in October", selectedMonth: "Oct" });
+
+    expect(res.status).toBe(200);
+    expect(res.body.source).toBe("liveGemini");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("fails over to GEMINI_FALLBACK_MODEL when primary fails and caches repeated chat/itinerary calls", async () => {
+    process.env.GEMINI_API_KEY = "AIzaTestFakeSecretKeyValue1234567890";
+    process.env.GEMINI_MODEL = "gemini-3.5-flash-lite";
+    process.env.GEMINI_FALLBACK_MODEL = "gemini-flash-latest";
+    vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const fetchMock = vi.fn().mockImplementation((input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("gemini-3.5-flash-lite")) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              error: { code: 503, status: "UNAVAILABLE", message: "Overloaded" },
+            }),
+            { status: 503, headers: { "Content-Type": "application/json" } }
+          )
+        );
+      }
+      if (url.includes("create")) {
+        return Promise.resolve(
+          new Response("not found", { status: 404 })
+        );
+      }
+      return Promise.resolve(
+        new Response(
+          JSON.stringify({
+            candidates: [
+              {
+                content: {
+                  parts: [
+                    {
+                      text: JSON.stringify({
+                        isTravelRelated: true,
+                        reply: "Udaipur is lovely in November.",
+                        recommendedWindow: "Nov",
+                        weatherReasoning: "Dry pleasant evenings.",
+                        recommendedDestinationIds: ["udaipur"],
+                        dateRangeLabel: "Nov 12 – Nov 15",
+                        note: "Couple plan",
+                        days: [
+                          {
+                            dayNumber: 1,
+                            title: "Lake Pichola",
+                            activity: "Evening boat ride",
+                            isSunny: true,
+                          },
+                        ],
+                      }),
+                    },
+                  ],
+                },
+              },
+            ],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        )
+      );
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const chat1 = await request(app)
+      .post("/api/ai/chat")
+      .send({ query: "Udaipur in November", selectedMonth: "Nov" });
+    expect(chat1.status).toBe(200);
+    expect(chat1.body.source).toBe("liveGemini");
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+
+    const chat2 = await request(app)
+      .post("/api/ai/chat")
+      .send({ query: "  udaipur   in november ", selectedMonth: "Nov" });
+    expect(chat2.status).toBe(200);
+    expect(chat2.body.source).toBe("liveGemini");
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+
+    const itin1 = await request(app)
+      .post("/api/ai/itinerary")
+      .send({
+        destinationId: "udaipur",
+        month: "Nov",
+        daysCount: 1,
+        budgetInr: 15000,
+        travelStyle: "Couple",
+      });
+    expect(itin1.status).toBe(200);
+    expect(itin1.body.source).toBe("liveGemini");
+    const callsAfterItin1 = fetchMock.mock.calls.length;
+
+    const itin2 = await request(app)
+      .post("/api/ai/itinerary")
+      .send({
+        destinationId: "udaipur",
+        month: "Nov",
+        daysCount: 1,
+        budgetInr: 15000,
+        travelStyle: "Couple",
+      });
+    expect(itin2.status).toBe(200);
+    expect(itin2.body.source).toBe("liveGemini");
+    expect(fetchMock).toHaveBeenCalledTimes(callsAfterItin1);
   });
 });
